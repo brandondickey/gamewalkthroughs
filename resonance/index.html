@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="description" content="Unofficial Final Fantasy Resonance walkthrough: chapter routes, valuable pickups, Tablet Shards, every boss weakness and strategy, dialogue choice rewards and a post-game checklist." />
+  <title>Final Fantasy Resonance — Walkthrough, Pickups &amp; Boss Guide</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="hero-kicker">Unofficial field guide <span>✦</span> Updated 21 December 2026</p>
+        <h1>Final Fantasy <em>Resonance</em><small>Walkthrough, pickups &amp; boss guide</small></h1>
+        <p class="hero-lede">A complete route through all eight chapters, with the gear and Visions worth stopping for, every story boss weakness, and a clear plan for the fights that block new players.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn primary" data-go-chapter="1">Start the walkthrough</button>
+          <button type="button" class="btn ghost" data-goto-tab="bosses">Open the boss codex</button>
+        </div>
+        <ul class="hero-facts">
+          <li><b>8</b> chapters + epilogue</li>
+          <li><b>99</b> Tablet Shards</li>
+          <li><b>70+</b> boss encounters</li>
+          <li><b>Saved</b> right in your browser</li>
+        </ul>
+      </div>
+      <div class="hero-side">
+        <div class="hero-art">
+          <svg viewBox="0 0 660 430" role="img" aria-label="A crystal tower above misty mountains at dawn, with a small airship in the clouds.">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1330"/><stop offset=".55" stop-color="#1a3150"/><stop offset="1" stop-color="#5a4b57"/></linearGradient>
+              <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7b3" stop-opacity=".75"/><stop offset=".45" stop-color="#f3b77c" stop-opacity=".24"/><stop offset="1" stop-color="#f3b77c" stop-opacity="0"/></radialGradient>
+              <linearGradient id="crystal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4ffff"/><stop offset=".4" stop-color="#7ee8e2"/><stop offset="1" stop-color="#7a8cff"/></linearGradient>
+              <linearGradient id="tower" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b8fc4"/><stop offset="1" stop-color="#232b52"/></linearGradient>
+              <linearGradient id="peakA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31436f"/><stop offset="1" stop-color="#111a35"/></linearGradient>
+              <linearGradient id="peakB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111b35"/><stop offset="1" stop-color="#070c18"/></linearGradient>
+              <filter id="blurGlow"><feGaussianBlur stdDeviation="8"/></filter>
+            </defs>
+            <rect width="660" height="430" rx="18" fill="url(#sky)"/>
+            <circle cx="492" cy="132" r="160" fill="url(#halo)"/>
+            <g fill="#fff5df" opacity=".7">
+              <circle cx="70" cy="62" r="1.6"/><circle cx="122" cy="98" r="1.1"/><circle cx="198" cy="48" r="1.4"/><circle cx="266" cy="86" r="1"/><circle cx="328" cy="44" r="1.7"/><circle cx="604" cy="72" r="1.3"/><circle cx="558" cy="42" r="1"/><circle cx="126" cy="144" r="1.2"/><circle cx="392" cy="104" r="1.1"/><circle cx="630" cy="146" r="1.4"/>
+            </g>
+            <circle cx="504" cy="132" r="34" fill="#ffe8b6" opacity=".95"/>
+            <g fill="#f4c7a0" opacity=".22"><ellipse cx="150" cy="144" rx="120" ry="16"/><ellipse cx="420" cy="182" rx="170" ry="14"/><ellipse cx="560" cy="206" rx="120" ry="11"/></g>
+            <path d="M0 318 L86 252 L144 282 L224 196 L286 264 L346 228 L426 294 L510 240 L590 286 L660 248 L660 430 L0 430 Z" fill="url(#peakA)" opacity=".85"/>
+            <path d="M0 364 L104 304 L176 338 L270 278 L352 340 L444 300 L542 352 L660 314 L660 430 L0 430 Z" fill="url(#peakB)"/>
+            <g transform="translate(470 60)">
+              <circle cx="0" cy="74" r="74" fill="#7ee8e2" opacity=".2" filter="url(#blurGlow)"/>
+              <polygon points="0,150 34,184 0,246 42,284 0,318 56,334 56,354 -56,354 -56,334 0,318 -42,284 0,246 -34,184" fill="url(#tower)"/>
+              <polygon points="0,48 26,104 0,160 -26,104" fill="url(#crystal)"/>
+              <polygon points="0,48 26,104 0,116" fill="#ffffff" opacity=".45"/>
+              <path d="M-20 104 L0 156 L20 104" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="2"/>
+              <g fill="#111a35" opacity=".62"><rect x="-7" y="250" width="4" height="16" rx="2"/><rect x="5" y="250" width="4" height="16" rx="2"/><rect x="-12" y="290" width="4" height="18" rx="2"/><rect x="10" y="290" width="4" height="18" rx="2"/></g>
+              <g fill="#ffe7b3" opacity=".9"><circle cx="-14" cy="230" r="2"/><circle cx="12" cy="222" r="2"/><circle cx="4" cy="314" r="2"/></g>
+            </g>
+            <g transform="translate(196 148)">
+              <ellipse cx="0" cy="10" rx="76" ry="30" fill="#0a1022" opacity=".28" filter="url(#blurGlow)"/>
+              <path d="M-62 8 C-56 -24 -26 -36 0 -36 C28 -36 56 -24 64 8 C52 22 -50 24 -62 8 Z" fill="#d9a36c"/>
+              <path d="M-52 2 C-42 -20 -18 -29 0 -29 C18 -29 42 -20 54 2 C30 10 -30 12 -52 2 Z" fill="#f3c992" opacity=".72"/>
+              <path d="M-48 8 C-24 15 24 15 50 8" fill="none" stroke="#7d4f3f" stroke-width="2" opacity=".65"/>
+              <path d="M-46 16 L-30 30 M46 16 L28 30" stroke="#1b2442" stroke-width="2"/>
+              <rect x="-26" y="24" width="52" height="15" rx="6" fill="#1b2442"/>
+              <rect x="-12" y="27" width="12" height="5" rx="2" fill="#ffd27d"/>
+              <path d="M26 29 L52 24" stroke="#1b2442" stroke-width="3" stroke-linecap="round"/>
+              <path d="M-30 40 C-10 46 10 46 30 40" stroke="#7ee8e2" stroke-width="1.5" opacity=".35" fill="none"/>
+            </g>
+            <g opacity=".9">
+              <polygon points="268,212 280,198 292,214 279,232" fill="url(#crystal)" opacity=".82"/>
+              <polygon points="598,228 608,218 618,230 607,244" fill="url(#crystal)" opacity=".62"/>
+              <polygon points="130,250 140,240 149,252 139,264" fill="url(#crystal)" opacity=".7"/>
+              <polygon points="348,304 355,296 362,305 355,315" fill="url(#crystal)" opacity=".5"/>
+            </g>
+            <g fill="#ffe0a8" opacity=".8"><circle cx="322" cy="200" r="1.6"/><circle cx="386" cy="252" r="1.2"/><circle cx="98" cy="220" r="1.3"/><circle cx="566" cy="300" r="1.4"/><circle cx="302" cy="342" r="1.1"/></g>
+            <path d="M0 396 C90 374 168 386 244 402 C318 394 402 372 486 386 C552 398 606 392 660 380 L660 430 L0 430 Z" fill="#050912"/>
+          </svg>
+        </div>
+        <div class="hero-progress" aria-label="Your saved progress">
+          <div class="hero-ring" id="heroRing" style="--p:0deg"><div><b id="heroPct">0%</b><small>journey</small></div></div>
+          <div class="hero-stat-list">
+            <div><span>Pickups collected</span><b id="pickupStat">0 / 0</b></div>
+            <div><span>Bosses checked</span><b id="bossStat">0 / 0</b></div>
+            <div class="hero-bar"><i id="heroBar" style="width:0%"></i></div>
+            <small>Saved in this browser only.</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="guideTop"></div>
+    <div class="tabbar">
+      <nav class="tabs" role="tablist" aria-label="Guide sections">
+        <button type="button" role="tab" data-tab="start" class="on" aria-selected="true">Start here</button>
+        <button type="button" role="tab" data-tab="walkthrough" aria-selected="false">Story walkthrough <span class="tab-pct" id="tabWalkthroughPct">0%</span></button>
+        <button type="button" role="tab" data-tab="bosses" aria-selected="false">Boss codex</button>
+        <button type="button" role="tab" data-tab="tips" aria-selected="false">Tips &amp; systems</button>
+        <button type="button" role="tab" data-tab="extras" aria-selected="false">Choices &amp; extras</button>
+        <button type="button" role="tab" data-tab="postgame" aria-selected="false">Post-game</button>
+      </nav>
+      <button type="button" class="reset-btn" id="resetProgress" title="Clear the ticks saved in this browser">Reset progress</button>
+    </div>
+
+    <main>
+      <section class="panel on" data-panel="start" aria-label="Start here">
+        <div id="startContent"></div>
+      </section>
+
+      <section class="panel" data-panel="walkthrough" aria-label="Story walkthrough">
+        <div class="chapter-nav-wrap"><div id="chapterNav" class="chapter-nav" aria-label="Chapters"></div></div>
+        <article id="chapterContent"></article>
+      </section>
+
+      <section class="panel" data-panel="bosses" aria-label="Boss codex">
+        <div class="panel-head">
+          <p class="eyebrow">Quick reference</p>
+          <h2>Boss codex</h2>
+          <p>Filter by chapter, or search a boss, a weakness, a place or an attack warning. Story rows and optional rows use the same table, so you can compare them at a glance.</p>
+        </div>
+        <div class="codex-controls">
+          <div class="filters" id="bossTypeFilters" role="group" aria-label="Encounter type">
+            <button type="button" data-boss-filter="all" class="on">All</button>
+            <button type="button" data-boss-filter="story">Story</button>
+            <button type="button" data-boss-filter="optional">Optional</button>
+          </div>
+          <label class="select-wrap"><span class="sr-only">Chapter</span>
+            <select id="bossChapterFilter">
+              <option value="all">All chapters</option>
+              <option value="1">Chapter 1</option>
+              <option value="2">Chapter 2</option>
+              <option value="3">Chapter 3</option>
+              <option value="4">Chapter 4</option>
+              <option value="5">Chapter 5</option>
+              <option value="6">Chapter 6</option>
+              <option value="7">Chapter 7</option>
+              <option value="8">Chapter 8</option>
+              <option value="9">Epilogue</option>
+            </select>
+          </label>
+          <label class="search-wrap"><span class="sr-only">Search bosses</span>
+            <input id="bossSearch" type="search" placeholder="Search boss, weakness, mechanic…" autocomplete="off" />
+          </label>
+        </div>
+        <p class="result-count" id="bossCount"></p>
+        <div class="table-wrap">
+          <table class="data-table boss-table">
+            <thead><tr><th>Chapter</th><th>Boss / encounter</th><th>Lv</th><th>HP</th><th>Weak to</th><th>First thing to know</th></tr></thead>
+            <tbody id="bossRows"></tbody>
+          </table>
+        </div>
+        <div id="bossEmpty" class="empty" hidden>No encounters match. Try a different search or clear the filters.</div>
+      </section>
+
+      <section class="panel" data-panel="tips" aria-label="Tips and systems"><div id="tipsContent"></div></section>
+      <section class="panel" data-panel="extras" aria-label="Choices and extras"><div id="extrasContent"></div></section>
+      <section class="panel" data-panel="postgame" aria-label="Post-game"><div id="postgameContent"></div></section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>Final Fantasy Resonance — Field Guide</strong>
+        <p>Unofficial fan resource. FINAL FANTASY and related names belong to Square Enix. No game artwork is hosted here; the header illustration is original.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../">FF7 Rebirth checklist</a>
+        <span>Guide data checked 21 December 2026</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/data/ch1.js"></script>
+  <script src="assets/data/ch2.js"></script>
+  <script src="assets/data/ch3.js"></script>
+  <script src="assets/data/ch4.js"></script>
+  <script src="assets/data/ch5.js"></script>
+  <script src="assets/data/ch6.js"></script>
+  <script src="assets/data/ch7.js"></script>
+  <script src="assets/data/ch8.js"></script>
+  <script src="assets/data/epilogue.js"></script>
+  <script src="assets/data/reference.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FF7 Rebirth — Walkthrough Checklist</title>
+<style>
+  :root{
+    --bg:#080b0d;
+    --bg2:#0d1317;
+    --panel:#111b20;
+    --panel2:#16232a;
+    --line:#213138;
+    --line2:#2c4049;
+    --text:#dceae8;
+    --dim:#8aa0a4;
+    --dimmer:#5f7478;
+    --mako:#3ff0c0;
+    --mako-dim:#1d8f74;
+    --gold:#ffcf6b;
+    --blue:#7aa7ff;
+    --red:#ff7a6b;
+    --radius:10px;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 620px at 12% -12%, rgba(63,240,192,.09), transparent 60%),
+      radial-gradient(900px 520px at 92% 0%, rgba(122,167,255,.07), transparent 62%),
+      var(--bg);
+    color:var(--text);
+    font:15px/1.55 "Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:var(--mako)}
+  button{font-family:inherit}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:26px 20px 90px}
+
+  /* ---------- header ---------- */
+  header.top{
+    display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;
+    justify-content:space-between;
+    padding-bottom:20px;border-bottom:1px solid var(--line);
+  }
+  .brand .kicker{
+    font-family:var(--mono);font-size:11px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--mako-dim);margin-bottom:8px;
+  }
+  .brand h1{
+    margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.1;
+    letter-spacing:-.02em;font-weight:800;
+  }
+  .brand h1 span{
+    background:linear-gradient(96deg,var(--mako),var(--blue));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .brand p{margin:8px 0 0;color:var(--dim);font-size:13.5px;max-width:56ch}
+
+  .overall{
+    min-width:250px;flex:0 1 300px;
+  }
+  .overall .row{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--dim);margin-bottom:7px;
+  }
+  .overall .pct{
+    font-size:24px;font-weight:800;color:var(--mako);letter-spacing:-.01em;
+    text-transform:none;font-family:inherit;
+  }
+  .bar{height:8px;border-radius:99px;background:#132024;overflow:hidden;border:1px solid var(--line)}
+  .bar > i{
+    display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,var(--mako-dim),var(--mako));
+    transition:width .28s ease;
+  }
+  .overall .sub{
+    margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--dimmer);
+  }
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;margin-top:26px}
+  @media (max-width:880px){ .grid{grid-template-columns:1fr;gap:18px} }
+
+  /* ---------- sidebar ---------- */
+  aside{position:sticky;top:18px;align-self:start}
+  @media (max-width:880px){ aside{position:static} }
+  .nav{
+    background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:8px;display:flex;flex-direction:column;gap:2px;
+  }
+  .nav .navtitle{
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--dimmer);padding:8px 10px 6px;
+  }
+  .nav button{
+    all:unset;display:flex;align-items:center;gap:9px;cursor:pointer;
+    padding:9px 10px;border-radius:7px;color:var(--dim);font-size:13.5px;font-weight:500;
+  }
+  .nav button:hover{background:#152128;color:var(--text)}
+  .nav button.on{background:#16302c;color:var(--mako);box-shadow:inset 0 0 0 1px #1f4a41}
+  .nav .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7;flex:none}
+  .nav .n{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--dimmer)}
+  .nav button.on .n{color:var(--mako-dim)}
+
+  .toolbox{
+    margin-top:12px;background:var(--bg2);border:1px solid var(--line);
+    border-radius:var(--radius);padding:11px;
+  }
+  .toolbox label{
+    display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--dimmer);margin-bottom:6px;
+  }
+  input[type=search]{
+    width:100%;background:#0a1114;border:1px solid var(--line);border-radius:7px;
+    color:var(--text);padding:8px 10px;font:13px/1.4 inherit;outline:none;
+  }
+  input[type=search]:focus{border-color:var(--mako-dim);box-shadow:0 0 0 3px rgba(63,240,192,.1)}
+  input[type=search]::placeholder{color:var(--dimmer)}
+
+  .filters{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap}
+  .filters button{
+    all:unset;cursor:pointer;font-size:11px;padding:5px 9px;border-radius:99px;
+    color:var(--dim);border:1px solid var(--line);
+  }
+  .filters button:hover{color:var(--text);border-color:var(--line2)}
+  .filters button.on{background:var(--mako);color:#04120e;border-color:var(--mako);font-weight:700}
+
+  .danger{
+    all:unset;cursor:pointer;display:block;width:100%;text-align:center;
+    margin-top:12px;padding:8px;border-radius:7px;font-size:12px;color:var(--red);
+    border:1px dashed #452a28;
+  }
+  .danger:hover{background:#1e1211;border-color:#6d3a35}
+
+  /* ---------- sections ---------- */
+  section.panel{display:none}
+  section.panel.on{display:block;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .panelhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+  .panelhead h2{margin:0;font-size:19px;letter-spacing:-.01em}
+  .panelhead .count{font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .panelhead .count b{color:var(--mako);font-weight:700}
+
+  /* ---------- chapter cards ---------- */
+  .chapters{display:flex;flex-direction:column;gap:10px}
+  .ch{
+    background:linear-gradient(180deg,var(--panel),var(--bg2));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;transition:border-color .15s ease,background .15s ease;
+  }
+  .ch:hover{border-color:var(--line2)}
+  .ch.done{border-color:#1f4a41;background:linear-gradient(180deg,#0f1d1b,#0c1518)}
+  .ch-top{display:flex;gap:13px;align-items:flex-start}
+  .chnum{
+    flex:none;width:34px;height:34px;border-radius:8px;
+    display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:700;
+    background:#0c1519;border:1px solid var(--line2);color:var(--dim);
+  }
+  .ch.done .chnum{background:var(--mako);color:#04120e;border-color:var(--mako)}
+  .ch-mid{min-width:0;flex:1}
+  .ch-mid h3{margin:0;font-size:15.5px;font-weight:650;letter-spacing:-.01em;line-height:1.3}
+  .ch.done .ch-mid h3{color:var(--mako)}
+  .ch-mid .meta{
+    margin-top:5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+    font-family:var(--mono);font-size:10.5px;color:var(--dimmer);text-transform:uppercase;letter-spacing:.1em;
+  }
+  .tag{
+    padding:2px 7px;border-radius:99px;border:1px solid var(--line2);
+    color:var(--dim);background:#0c1519;font-size:10px;letter-spacing:.08em;
+  }
+  .tag.quest{color:var(--gold);border-color:#4a3c1c;background:#1c1710}
+  .ch-mid p{margin:8px 0 0;color:var(--dim);font-size:12.5px;line-height:1.55}
+
+  /* checkbox */
+  .check{
+    all:unset;flex:none;cursor:pointer;width:22px;height:22px;margin-top:5px;
+    border-radius:6px;border:1.5px solid var(--line2);background:#0a1114;
+    display:grid;place-items:center;transition:.15s;
+  }
+  .check:hover{border-color:var(--mako-dim)}
+  .check:focus-visible{box-shadow:0 0 0 3px rgba(63,240,192,.22)}
+  .check svg{width:13px;height:13px;opacity:0;transform:scale(.6);transition:.15s}
+  .check[aria-checked=true]{background:var(--mako);border-color:var(--mako)}
+  .check[aria-checked=true] svg{opacity:1;transform:none;stroke:#04120e}
+
+  /* ---------- chapter pickups ---------- */
+  .pick{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+  .picktoggle{
+    all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;
+    width:100%;padding:5px 4px;border-radius:6px;color:var(--dim);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .picktoggle:hover{color:var(--mako)}
+  .picktoggle:focus-visible{box-shadow:0 0 0 2px rgba(63,240,192,.25)}
+  .picktoggle .chev{width:12px;height:12px;flex:none;transition:transform .16s ease}
+  .pick.open .picktoggle .chev{transform:rotate(90deg)}
+  .picktoggle .pcount{margin-left:auto;color:var(--dimmer);letter-spacing:.04em}
+  .pick.open .picktoggle .pcount{color:var(--mako-dim)}
+  .picklist{display:none;margin-top:6px}
+  .pick.open .picklist{display:block}
+  .pitem{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:7px}
+  .pitem:hover{background:#101c21}
+  .pitem .check{width:18px;height:18px;border-radius:5px;margin-top:2px}
+  .pitem .pname{flex:1;min-width:0;font-size:13px;line-height:1.4}
+  .pitem.done .pname{color:var(--dimmer);text-decoration:line-through;text-decoration-color:var(--mako-dim)}
+  .pitem .pnote{display:block;color:var(--dimmer);font-size:11.5px;margin-top:2px;text-decoration:none}
+  .pitem.done .pname .pnote{text-decoration:none}
+  .pitem .pbadge{
+    flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--blue);border:1px solid #24374f;background:#0d1620;
+    border-radius:99px;padding:2px 7px;margin-top:2px;white-space:nowrap;
+  }
+  .tag.picktag{color:var(--blue);border-color:#24374f;background:#0d1620}
+  @media (max-width:560px){ .pitem .pbadge{display:none} }
+
+  /* ---------- bosses ---------- */
+  .bossintro{margin:-4px 0 14px;color:var(--dim);font-size:12.5px;max-width:74ch}
+  .bossch{
+    background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);
+    margin-bottom:12px;overflow:hidden;
+  }
+  .bosschhead{
+    display:flex;align-items:center;gap:10px;padding:11px 15px;
+    background:#0c1519;border-bottom:1px solid var(--line);
+  }
+  .bosschhead h3{margin:0;font-size:13.5px;font-weight:700;letter-spacing:.02em}
+  .bosschhead .chn{
+    margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--dimmer);
+    letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
+  }
+  .boss{display:flex;gap:12px;align-items:flex-start;padding:11px 15px}
+  .boss + .boss{border-top:1px solid #131f24}
+  .boss .bmain{min-width:0;flex:1}
+  .boss h4{margin:0;font-size:13.6px;font-weight:650}
+  .boss p{margin:3px 0 0;font-size:12px;color:var(--dim);line-height:1.55}
+  .wbadge{flex:none;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:44%}
+  .w{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+    border-radius:99px;padding:2px 7px;white-space:nowrap;
+    border:1px solid var(--line2);color:var(--dim);background:#0c1519;
+  }
+  .w.fire{color:#ff8b6b;border-color:#5a2b22;background:#1c1310}
+  .w.ice{color:#8ecbff;border-color:#24425c;background:#0d1620}
+  .w.lightning{color:#ffd977;border-color:#55471c;background:#191608}
+  .w.wind{color:#7ce0a0;border-color:#224a33;background:#0c1712}
+  .w.none{color:var(--dimmer)}
+  .w.res{color:var(--dimmer);border-style:dashed}
+  .boss .bwhere{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--mako-dim);margin-top:4px;
+  }
+  .bossgroup{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--dimmer);margin:26px 0 9px;padding-top:16px;border-top:1px solid var(--line);
+  }
+  .ignlink{
+    display:inline-flex;align-items:center;gap:5px;margin-top:8px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.06em;
+    color:var(--blue);text-decoration:none;
+    border:1px solid #24374f;background:#0d1620;
+    border-radius:99px;padding:3px 9px;white-space:nowrap;
+    transition:border-color .15s ease,color .15s ease;
+  }
+  .ignlink:hover{border-color:var(--blue);color:#d3e3ff}
+  @media (max-width:560px){
+    .boss{flex-direction:column;gap:6px}
+    .wbadge{max-width:none;justify-content:flex-start}
+  }
+
+  /* ---------- quest list ---------- */
+  .regionblk{
+    background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);
+    margin-bottom:12px;overflow:hidden;
+  }
+  .regionhead{
+    display:flex;align-items:center;gap:10px;padding:12px 15px;
+    background:#0c1519;border-bottom:1px solid var(--line);
+  }
+  .regionhead h3{margin:0;font-size:13.5px;font-weight:700;letter-spacing:.02em}
+  .regionhead .qcount{
+    margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--dimmer);
+  }
+  .regionhead .bar{width:76px;flex:none}
+  .quest{padding:2px 6px}
+  .qitem{
+    display:flex;gap:11px;align-items:center;padding:9px 9px;border-radius:8px;
+  }
+  .qitem:hover{background:#101c21}
+  .qitem .check{width:19px;height:19px;margin-top:0;border-radius:5px}
+  .qitem .qname{flex:1;min-width:0;font-size:13.5px}
+  .qitem.done .qname{color:var(--dimmer);text-decoration:line-through;text-decoration-color:var(--mako-dim)}
+  .qitem .qch{
+    flex:none;font-family:var(--mono);font-size:10px;color:var(--dim);
+    border:1px solid var(--line2);border-radius:99px;padding:2px 7px;background:#0c1519;
+  }
+  .qitem .qnote{
+    display:block;font-size:11.5px;color:var(--dimmer);margin-top:2px;font-weight:400;
+  }
+
+  /* ---------- extras ---------- */
+  .extras{display:grid;gap:10px}
+  .xitem{
+    display:flex;gap:12px;align-items:flex-start;
+    background:linear-gradient(180deg,var(--panel),var(--bg2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;
+  }
+  .xitem.done{border-color:#1f4a41;background:linear-gradient(180deg,#0f1d1b,#0c1518)}
+  .xitem .check{margin-top:0}
+  .xitem h4{margin:0;font-size:13.8px;font-weight:650}
+  .xitem.done h4{color:var(--mako)}
+  .xitem p{margin:3px 0 0;font-size:12px;color:var(--dim)}
+  .xgroup{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--dimmer);margin:18px 0 8px;
+  }
+  .xgroup:first-child{margin-top:0}
+
+  .empty{
+    padding:34px 18px;text-align:center;color:var(--dimmer);font-size:13px;
+    border:1px dashed var(--line);border-radius:var(--radius);
+  }
+
+  footer.note{
+    margin-top:28px;padding-top:16px;border-top:1px solid var(--line);
+    color:var(--dimmer);font-size:11.5px;line-height:1.7;
+  }
+  footer.note b{color:var(--dim);font-weight:600}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+    background:#0e1a1f;border:1px solid var(--mako-dim);color:var(--mako);
+    padding:9px 16px;border-radius:99px;font-size:12.5px;opacity:0;pointer-events:none;
+    transition:.22s;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.5);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="kicker">Walkthrough Checklist</div>
+      <h1>Final Fantasy VII <span>Rebirth</span></h1>
+      <p>Every chapter, all 36 side quests, and the regional completion grind — tracked locally in your browser. Nothing is missable in Rebirth: finish the story, then mop up with Chapter Select.</p>
+    </div>
+    <div class="overall">
+      <div class="row"><span>Overall progress</span><span class="pct" id="overallPct">0%</span></div>
+      <div class="bar"><i id="overallBar"></i></div>
+      <div class="sub" id="overallSub">0 / 0 items complete</div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <aside>
+      <nav class="nav" id="nav">
+        <div class="navtitle">Sections</div>
+        <button data-panel="story" class="on"><span class="dot"></span>Story chapters<span class="n" id="navStory">0/14</span></button>
+        <button data-panel="bosses"><span class="dot"></span>Bosses<span class="n" id="navBosses">29+7</span></button>
+        <button data-panel="quests"><span class="dot"></span>Side quests<span class="n" id="navQuests">0/36</span></button>
+        <button data-panel="completion"><span class="dot"></span>100% completion<span class="n" id="navExtra">0/0</span></button>
+      </nav>
+
+      <div class="toolbox">
+        <label for="search">Search</label>
+        <input type="search" id="search" placeholder="Quest, chapter or boss…" autocomplete="off" />
+        <div class="filters" id="filters">
+          <button data-filter="all" class="on">All</button>
+          <button data-filter="todo">Remaining</button>
+          <button data-filter="done">Done</button>
+        </div>
+        <button class="danger" id="reset">Reset checklist</button>
+      </div>
+    </aside>
+
+    <main>
+      <!-- STORY -->
+      <section class="panel on" id="panel-story">
+        <div class="panelhead">
+          <h2>Story chapters</h2>
+          <div class="count"><b id="storyDone">0</b> / 14 complete</div>
+        </div>
+        <div class="chapters" id="chapters"></div>
+      </section>
+
+      <!-- BOSSES -->
+      <section class="panel" id="panel-bosses">
+        <div class="panelhead">
+          <h2>Chapter bosses &amp; elemental weaknesses</h2>
+          <div class="count"><b id="bossTotal">0</b> story · <b id="summonTotal">0</b> optional</div>
+        </div>
+        <p class="bossintro">Reference only — bosses are not tickable, so this panel never changes your progress total. Story fights are grouped by chapter; the optional summons and VR fights sit in their own group at the bottom.</p>
+        <div id="bosses"></div>
+      </section>
+
+      <!-- QUESTS -->
+      <section class="panel" id="panel-quests">
+        <div class="panelhead">
+          <h2>Odd jobs &amp; side quests</h2>
+          <div class="count"><b id="questDone">0</b> / 36 complete</div>
+        </div>
+        <div id="quests"></div>
+      </section>
+
+      <!-- COMPLETION -->
+      <section class="panel" id="panel-completion">
+        <div class="panelhead">
+          <h2>100% completion</h2>
+          <div class="count"><b id="extraDone">0</b> / <span id="extraTotal">0</span> complete</div>
+        </div>
+        <div class="extras" id="extras"></div>
+      </section>
+
+      <footer class="note">
+        <b>Chapter / quest data:</b> 14 chapters, 36 side quests across six regions. <b>Pickups:</b> weapons, summons and standout materia, with where to grab each one. <b>Saving:</b> progress is stored in this browser's local storage — clearing site data resets it.
+        <b>No missables:</b> Chapter Select unlocks after the credits, so any quest you skip stays available.
+        <b>Bosses:</b> all 29 story fights in chapter order, plus the 7 optional summons and VR fights in their own group — elemental weaknesses, resistances and phase quirks for each. <b>Walkthroughs:</b> every chapter links straight to IGN's guide for that chapter.
+      </footer>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------ */
+  /* DATA                                                               */
+  /* ------------------------------------------------------------------ */
+
+  var CHAPTERS = [
+    { n: 1,  title: "Fall of a Hero",              region: "Nibelheim / Midgar",  summary: "The Nibelheim flashback: Sephiroth, the reactor, and the fire that starts everything. Ends with the party slipping out of Midgar." },
+    { n: 2,  title: "A New Journey Begins",        region: "Grasslands",          summary: "Kalm, your first open region, Queen's Blood and the chocobo ranch. The Grasslands quest board opens up here." },
+    { n: 3,  title: "Deeper into Darkness",        region: "Grasslands → Junon",  summary: "The Mythril Mines and the road east, closing in on the Junon coast." },
+    { n: 4,  title: "Dawn of a New Era",           region: "Junon",               summary: "Under Junon, the Seventh Infantry parade, and a front-row seat to Shinra's show of force." },
+    { n: 5,  title: "Blood in the Water",          region: "Shinra-8",            summary: "The cruise to the western continent, a Queen's Blood tournament, and a very bad time in the cargo hold." },
+    { n: 6,  title: "Fool's Paradise",             region: "Costa del Sol",       summary: "Beach episode, swimwear, and Hojo enjoying himself far too much. The tone whiplash chapter." },
+    { n: 7,  title: "Those Left Behind",           region: "Corel",               summary: "North Corel, the Gold Saucer and the Corel Prison. Barret's past, Dyne, and Yuffie tagging along." },
+    { n: 8,  title: "All That Glitters",           region: "Corel / Gold Saucer", summary: "Cait Sith, Dio's arena, and the Gold Saucer's main event. The Corel region opens up properly." },
+    { n: 9,  title: "The Planet Stirs",            region: "Gongaga",             summary: "Gongaga village and a pile of memories that don't line up — Zack's hometown, Tifa's silence, Cissnei." },
+    { n: 10, title: "Watcher of the Vale",         region: "Cosmo Canyon",        summary: "Bugenhagen, the Planet's cry, and Red XIII's history with Seto. The Gi tribe's grudge." },
+    { n: 11, title: "The Long Shadow of Shinra",   region: "Nibel",               summary: "Back to Nibelheim: the manor, the basement lab, Vincent, and Mt. Nibel. The Keystone is the goal." },
+    { n: 12, title: "A Golden Key",                region: "Temple of the Ancients", summary: "The Temple pays off the Keystone, the Black Materia changes hands, and every region reopens for free exploration." },
+    { n: 13, title: "Where Angels Fear to Tread",  region: "Forgotten Capital",   summary: "The City of the Ancients and the trials inside it. The chapter everyone knew was coming." },
+    { n: 14, title: "End of the World",            region: "Northern Crater",     summary: "The final dungeon and the last fights. Rolling credits unlocks Chapter Select and Hard Mode." }
+  ];
+
+  /* IGN walkthrough per chapter, keyed by chapter number. All links verified live. */
+  var IGN = {
+    1:  "https://www.ign.com/wikis/final-fantasy-7-rebirth/Chapter_1_-_Fall_of_a_Hero",
+    2:  "https://www.ign.com/wikis/final-fantasy-7-rebirth/Chapter_2_-_A_New_Journey_Begins",
+    3:  "https://www.ign.com/wikis/final-fantasy-7-rebirth/Chapter_3_-_Deeper_Into_Darkness",
+    4:  "https://www.ign.com/wikis/final-fantasy-7-rebirth/Chapter_4_-_Junon_-_Dawn_of_a_New_Era",
+    5:  "https://www.ign.com/wikis/final-fantasy-7-rebirth/Chapter_5_-_Blood_in_the_Water",
+    6:  "https://www.ign.com/wikis/final-fantasy-7-rebirth/Chapter_6_-_Fool%27s_Paradise",
+    7:  "https://www.ign.com/wikis/final-fantasy-7-rebirth/Chapter_7_-_Those_Left_Behind",
+    8:  "https://www.ign.com/wikis/final-fantasy-7-rebirth/Chapter_8_-_All_That_Glitters",
+    9:  "https://www.ign.com/wikis/final-fantasy-7-rebirth/Chapter_9_-_The_Planet_Stirs",
+    10: "https://www.ign.com/wikis/final-fantasy-7-rebirth/Chapter_10_-_Watcher_of_the_Vale",
+    11: "https://www.ign.com/wikis/final-fantasy-7-rebirth/Chapter_11_-_The_Long_Shadow_of_Shinra",
+    12: "https://www.ign.com/wikis/final-fantasy-7-rebirth/Chapter_12_-_A_Golden_Key",
+    13: "https://www.ign.com/wikis/final-fantasy-7-rebirth/Chapter_13_-_Where_Angels_Fear_to_Tread",
+    14: "https://www.ign.com/wikis/final-fantasy-7-rebirth/Chapter_14_-_End_of_the_World"
+  };
+
+  var REGIONS = [
+    { id: "grasslands", name: "Grasslands",    unlock: 2 },
+    { id: "junon",      name: "Junon Region",  unlock: 4 },
+    { id: "corel",      name: "Corel Region",  unlock: 7 },
+    { id: "gongaga",    name: "Gongaga Region", unlock: 9 },
+    { id: "cosmo",      name: "Cosmo Canyon",  unlock: 10 },
+    { id: "nibel",      name: "Nibel Region",  unlock: 11 }
+  ];
+
+  var QUESTS = [
+    /* Grasslands — 6 */
+    { id: "q-flowers",     name: "Flowers from the Hill",        region: "grasslands", chapter: 2 },
+    { id: "q-livestock",   name: "Livestock's Bane",             region: "grasslands", chapter: 2 },
+    { id: "q-lifeline",    name: "Lifeline in Peril",            region: "grasslands", chapter: 2 },
+    { id: "q-wind",        name: "Where the Wind Blows",         region: "grasslands", chapter: 2 },
+    { id: "q-rarecard",    name: "A Rare Card Lost",             region: "grasslands", chapter: 2 },
+    { id: "q-hustle",      name: "Hustle and Grind",             region: "grasslands", chapter: 12, note: "Requires all Grasslands phenomenon (protorelic) intel." },
+
+    /* Junon — 7 */
+    { id: "q-rut",         name: "Stuck in a Rut",               region: "junon", chapter: 4 },
+    { id: "q-words",       name: "When Words Won't Do",           region: "junon", chapter: 4 },
+    { id: "q-sell",        name: "The Hardest Sell",             region: "junon", chapter: 4 },
+    { id: "q-blueskies",   name: "Dreaming of Blue Skies",       region: "junon", chapter: 4 },
+    { id: "q-frogs",       name: "Calling All Frogs",            region: "junon", chapter: 4 },
+    { id: "q-tides",       name: "Tides of War and Worry",       region: "junon", chapter: 12 },
+    { id: "q-beneath",     name: "Beneath Still Waters",         region: "junon", chapter: 12 },
+
+    /* Corel — 9 */
+    { id: "q-seaside",     name: "The Saga of the Seaside Inn",  region: "corel", chapter: 7 },
+    { id: "q-rendezvous",  name: "Rendezvous in Costa del Sol",  region: "corel", chapter: 7 },
+    { id: "q-bodybuilders",name: "Bodybuilders in a Bind",       region: "corel", chapter: 7 },
+    { id: "q-robed",       name: "Of Robed Men and Ransoms",     region: "corel", chapter: 7 },
+    { id: "q-birdie",      name: "Missing: Mr. Birdie",          region: "corel", chapter: 9 },
+    { id: "q-paradise",    name: "Trouble in Paradise",          region: "corel", chapter: 12 },
+    { id: "q-sand",        name: "Sand and Circuses",            region: "corel", chapter: 12 },
+    { id: "q-goldcup",     name: "Gold Cup or Bust",             region: "corel", chapter: 12 },
+    { id: "q-cantstop",    name: "Can't Stop Won't Stop",        region: "corel", chapter: 12 },
+
+    /* Gongaga — 6 */
+    { id: "q-perfection",  name: "The Pursuit of Perfection",    region: "gongaga", chapter: 9 },
+    { id: "q-warrior",     name: "Teach Me, Great Warrior",      region: "gongaga", chapter: 9 },
+    { id: "q-chicken",     name: "O Chicken, Where Art Thou",     region: "gongaga", chapter: 9 },
+    { id: "q-spice",       name: "The Spice of Life",            region: "gongaga", chapter: 9 },
+    { id: "q-writers",     name: "Escape from Endless Writer's Block", region: "gongaga", chapter: 12 },
+    { id: "q-vigil",       name: "Woodland Vigil",               region: "gongaga", chapter: 12 },
+
+    /* Cosmo Canyon — 5 */
+    { id: "q-bonds",       name: "Bonds of Trust",               region: "cosmo", chapter: 10 },
+    { id: "q-sign",        name: "Absence of a Sign",            region: "cosmo", chapter: 10 },
+    { id: "q-life",        name: "From Whence Life Flows",       region: "cosmo", chapter: 10 },
+    { id: "q-promises",    name: "Promises to Keep",             region: "cosmo", chapter: 10 },
+    { id: "q-victim",      name: "Victim of Circumstance",       region: "cosmo", chapter: 12 },
+
+    /* Nibel — 3 */
+    { id: "q-esoteric",    name: "Esoteric Secrets of the Elders", region: "nibel", chapter: 11 },
+    { id: "q-angel",       name: "My White-Haired Angel",        region: "nibel", chapter: 11 },
+    { id: "q-lament",      name: "Lament of the Damned",         region: "nibel", chapter: 12 }
+  ];
+
+  /* Notable pickups per chapter: weapons, summons, standout materia. */
+  var CHAPTER_ITEMS = {
+    1: [
+      { id:"p-ch1-wind",  name:"Wind Materia", meta:"Materia", note:"Ledge to the right of the broken bridge, before you turn back." },
+      { id:"p-ch1-pdef",  name:"Precision Defense Focus Materia", meta:"Materia", note:"After the Zu fight, take the first stairs up and climb the ledges on the left." },
+      { id:"p-ch1-comet", name:"Comet Materia", meta:"Materia", note:"Northwest corner of the Mako-gas platform, hidden in the crates before the elevator." }
+    ],
+    2: [
+      { id:"p-ch2-sleek",       name:"Sleek Saber", meta:"Cloud · Weapon", note:"Abandoned Dock — purple chest in the open on the main path." },
+      { id:"p-ch2-timeless",    name:"Timeless Rod", meta:"Aerith · Weapon", note:"Bill's Ranch — right of Chloe's shop desk, during the story talk." },
+      { id:"p-ch2-hical",       name:"Hi-Caliber Rifle", meta:"Barret · Weapon", note:"Island in the southern swamp, right where the swim cutscene ends." },
+      { id:"p-ch2-ifrit",       name:"Ifrit, Shiva & Chocobo + Moogle", meta:"Summon", note:"All three land in your inventory automatically when Chapter 2 starts." },
+      { id:"p-ch2-titan",       name:"Titan", meta:"Summon", note:"Chadley's simulator at Bill's Ranch — 'Summon Entity: Titan'." },
+      { id:"p-ch2-itemmaster",  name:"Item Master Materia", meta:"Materia", note:"Grasslands Port cave on the dock, west of Kalm below the Midgar checkpoint." },
+      { id:"p-ch2-enemyskill",  name:"Enemy Skill Materia", meta:"Materia", note:"'Know Thine Enemy' battle intel in Chadley's sim — skills rank up as you assess fiends." }
+    ],
+    3: [
+      { id:"p-ch3-sylph",      name:"Sylph Gloves", meta:"Tifa · Weapon", note:"Tunnel No. 1 — next to the ladder after the robed figure." },
+      { id:"p-ch3-renegade",   name:"Renegade's Collar", meta:"Red XIII · Weapon", note:"Subterranean Terrace — straight ahead when you take over as Barret." },
+      { id:"p-ch3-apup",       name:"AP Up Materia", meta:"Materia", note:"Northern Quarry Storage — end of the catwalk on the right." },
+      { id:"p-ch3-mpup",       name:"MP Up Materia", meta:"Materia", note:"Subterranean Terrace — wade through the water right of the big root." },
+      { id:"p-ch3-lightning",  name:"Lightning Materia", meta:"Materia", note:"Mythril Cavern — on your path after Barret pushes the minecart." }
+    ],
+    4: [
+      { id:"p-ch4-empress",    name:"Empress's Scepter", meta:"Aerith · Weapon", note:"Junon Inn — Aerith's room, in the story section where you're locked in." },
+      { id:"p-ch4-rune",       name:"Rune Blade", meta:"Cloud · Weapon", note:"After the parade, beside the vending machine and bench." },
+      { id:"p-ch4-phoenix",    name:"Phoenix", meta:"Summon", note:"Chadley's simulator at Gabe's Ranch." },
+      { id:"p-ch4-elemental",  name:"Elemental Materia", meta:"Materia", note:"Junon battle intel 'Conqueror of the Skies' — Fonadu & Stormwing." },
+      { id:"p-ch4-hpup",       name:"HP Up Materia", meta:"Materia", note:"Under Junon — stairs left of the inn, follow the beach, up the wooden ramp." },
+      { id:"p-ch4-levelboost", name:"Level Boost Materia", meta:"Materia", note:"Crater southwest of Activation Intel 2, Buffeted Cape Tower." }
+    ],
+    5: [
+      { id:"p-ch5-kaiser",        name:"Kaiser Knuckles", meta:"Tifa · Weapon", note:"Cargo hold, 1st Freight Room — in front of you after the first fight." },
+      { id:"p-ch5-fortification", name:"Fortification Materia", meta:"Materia", note:"Royal Lounge — out the south door of the Queen's Blood tournament room." }
+    ],
+    6: [
+      { id:"p-ch6-silver",     name:"Silver Collar", meta:"Red XIII · Weapon", note:"1st place in the Run Wild free-for-all, part of the story." },
+      { id:"p-ch6-alexander",  name:"Alexander", meta:"Summon", note:"Chadley's simulator in Costa del Sol." },
+      { id:"p-ch6-time",       name:"Time Materia", meta:"Materia", note:"Score 15,000+ on the Brigantine stage of Pirate's Rampage." }
+    ],
+    7: [
+      { id:"p-ch7-yuffie",      name:"Yuffie's starting pair", meta:"Yuffie · Weapon", note:"4-Point Shuriken and Savage Dagger, both in hand when she joins." },
+      { id:"p-ch7-wizard",      name:"Wizard's Rod", meta:"Aerith · Weapon", note:"Mt. Corel — left of the rest bench and shop." },
+      { id:"p-ch7-twinviper",   name:"Twin Viper", meta:"Yuffie · Weapon", note:"Preparation Plant 1F — next to the first grapple switch." },
+      { id:"p-ch7-barrage",     name:"Barrage Blaster", meta:"Barret · Weapon", note:"Railway Control Tower 1F — right-hand path past the two Cockatrice." },
+      { id:"p-ch7-amethyst",    name:"Amethyst Collar", meta:"Red XIII · Weapon", note:"Old South Corel Mine — right of the entrance, in 'Of Robed Men and Ransoms'." },
+      { id:"p-ch7-enervation",  name:"Enervation Materia", meta:"Materia", note:"Mt. Corel — past the purple weapon chest, left of the bench." },
+      { id:"p-ch7-mpup",        name:"MP Up Materia", meta:"Materia", note:"Second Trail — at Yuffie's 2nd arrow turn right and drop off the broken ski lift." },
+      { id:"p-ch7-empowerment", name:"Empowerment Materia", meta:"Materia", note:"Railway Control Tower 3F — in front of you after the two poles." }
+    ],
+    8: [
+      { id:"p-ch8-umbral",     name:"Umbral Blade", meta:"Cloud · Weapon", note:"The Dustbowl — down the stairs on the story path into Corel Prison." },
+      { id:"p-ch8-dragonclaws",name:"Dragon Claws", meta:"Tifa · Weapon", note:"Score 42,000 in Desert Rush at the Dustbowl." },
+      { id:"p-ch8-vulcan",     name:"Vulcan Cannon", meta:"Barret · Weapon", note:"Scrapyard — straight ahead after the tornado cutscene." },
+      { id:"p-ch8-steadfast",  name:"Steadfast Block Materia", meta:"Materia", note:"Park Central — up the stairs toward Speed Square, across the right bridge." },
+      { id:"p-ch8-hpup",       name:"HP Up Materia", meta:"Materia", note:"Inside Golden Theatre, Event Square." }
+    ],
+    9: [
+      { id:"p-ch9-magnify",     name:"Magnify Materia", meta:"Materia", note:"Already equipped on Cait Sith the moment he joins — unequip deliberately." },
+      { id:"p-ch9-crystalsword",name:"Crystal Sword", meta:"Cloud · Weapon", note:"Gongaga Reactor — back room off the freight corridor." },
+      { id:"p-ch9-goldencollar",name:"Golden Collar", meta:"Red XIII · Weapon", note:"Coolant Control Room — pull the cart fully, then climb the vent." },
+      { id:"p-ch9-tiger",       name:"Tiger Fangs", meta:"Tifa · Weapon", note:"Output Regulation B1 — grapple up out of the flooded room, then turn around." },
+      { id:"p-ch9-bird",        name:"Bird of Prey", meta:"Yuffie · Weapon", note:"Gongaga Inn — corner of the room where Yuffie is." },
+      { id:"p-ch9-redmegaphone",name:"Red Megaphone", meta:"Cait Sith · Weapon", note:"Cave under the south bridge of Gongaga Village — drop in and swim to it." },
+      { id:"p-ch9-resounding",  name:"Resounding Megaphone", meta:"Cait Sith · Weapon", note:"Gongaga Airstrip — behind the phone booth before you interact with it." },
+      { id:"p-ch9-fafnir",      name:"Fafnir Rifle", meta:"Barret · Weapon", note:"Reward for 'The Pursuit of Perfection'." },
+      { id:"p-ch9-kujata",      name:"Kujata", meta:"Summon", note:"Chadley's simulator in Gongaga Village." }
+    ],
+    10: [
+      { id:"p-ch10-ceremonial", name:"Ceremonial Staff", meta:"Aerith · Weapon", note:"Outcasts' Shore — next to the rest spot when you reach the Gi village." },
+      { id:"p-ch10-mystic",     name:"Mystic Collar", meta:"Red XIII · Weapon", note:"Statue room in the Cave of the Gi — one of the artifacts up the right wall." },
+      { id:"p-ch10-calamitous", name:"Calamitous Bazooka", meta:"Barret · Weapon", note:"Gate of Anger — drop to the lower platform opposite the gate." },
+      { id:"p-ch10-crystalmeg", name:"Crystal Megaphone", meta:"Cait Sith · Weapon", note:"'Parting Gift' discovery — storeroom right of the Observatory entrance." },
+      { id:"p-ch10-crescent",   name:"Crescent Sickle", meta:"Yuffie · Weapon", note:"Score 3,600 on Glide de Chocobo Course No. 1, inside 'Bonds of Trust'." },
+      { id:"p-ch10-bahamut",    name:"Bahamut Arisen", meta:"Summon", note:"Chadley's simulator at Kamaria's Ranch." },
+      { id:"p-ch10-fortification", name:"Fortification Materia", meta:"Materia", note:"Shrine of Enmity — drop off the right-hand wall halfway across." },
+      { id:"p-ch10-empowerment",   name:"Empowerment Materia", meta:"Materia", note:"Gate of Grief — upper-right platform with the four Two Faces." }
+    ],
+    11: [
+      { id:"p-ch11-igneous",    name:"Igneous Saber", meta:"Cloud · Weapon", note:"Northern Ridge — drop onto the metal structure midway up the climb." },
+      { id:"p-ch11-crystalg",   name:"Crystal Gloves", meta:"Tifa · Weapon", note:"Garm Pass — on the path between the first and second bridge." },
+      { id:"p-ch11-goldenmeg",  name:"Golden Megaphone", meta:"Cait Sith · Weapon", note:"Mako Research Facility — throw boxes at the other door in the tutorial room." },
+      { id:"p-ch11-gjallarhorn",name:"Gjallarhorn", meta:"Cait Sith · Weapon", note:"Hand in 45 Chocograss at the Tack Shop during 'Esoteric Secrets of the Elders'." },
+      { id:"p-ch11-odin",       name:"Odin", meta:"Summon", note:"Chadley's simulator at the Chocobo Sage's Manor." },
+      { id:"p-ch11-hpmp",       name:"HP <> MP Materia", meta:"Materia", note:"Gnipahellir Ravine — on the ground beside the Mako spring; turn around after the cutscene." },
+      { id:"p-ch11-warding",    name:"Warding Materia", meta:"Materia", note:"Northern Ridge 300 m — top of the climbable cliff, go right instead of forward." },
+      { id:"p-ch11-barrier",    name:"Barrier Materia", meta:"Materia", note:"Mako Research Facility Section N — left of the room after the breakable-box hallway." }
+    ],
+    12: [
+      { id:"p-ch12-cross",      name:"Crystalline Cross", meta:"Yuffie · Weapon", note:"Gold Saucer employee corridor — by the exit stairs while chasing Cait." },
+      { id:"p-ch12-plumose",    name:"Plumose Rod", meta:"Aerith · Weapon", note:"Hojo's Secret Lab — after clearing every Shinra Combat Simulator challenge ('Lament of the Damned')." },
+      { id:"p-ch12-magnify",    name:"Magnify Materia", meta:"Materia", note:"Reward for 'Victim of Circumstance' in Cosmo Canyon." },
+      { id:"p-ch12-itemmaster", name:"Item Master Materia", meta:"Materia", note:"'Bioselected Specimens' preliminary trial — needs 'Lament of the Damned' unlocked." }
+    ],
+    13: [
+      { id:"p-ch13-slipstream", name:"Slipstream Saber", meta:"Cloud · Weapon", note:"Labyrinth Ceiling — after the first gravity stone." },
+      { id:"p-ch13-jarngreipr", name:"Járngreipr", meta:"Tifa · Weapon", note:"Corridor of Currents — the room with the stairs down, after the party splits." },
+      { id:"p-ch13-gambanteinn",name:"Gambanteinn", meta:"Aerith · Weapon", note:"Order's Altar — bottom of the stairs after three lifestream uses." },
+      { id:"p-ch13-battlecry",  name:"Battle Cry", meta:"Barret · Weapon", note:"Corridor of Catastrophe — the building next to the rapids box." },
+      { id:"p-ch13-brisingamen",name:"Brisingamen", meta:"Red XIII · Weapon", note:"Salvation's Altar — left room." },
+      { id:"p-ch13-fuma",       name:"Fuma Shuriken", meta:"Yuffie · Weapon", note:"Shrine of Ambition — down the stairs after the trials." },
+      { id:"p-ch13-expup",      name:"EXP Up Materia", meta:"Materia", note:"After the waterfall and the Amberstar Gear, up the stairs in front of you." },
+      { id:"p-ch13-subversion", name:"Subversion Materia", meta:"Materia", note:"Salvation's Altar — right room at the next lifestream font, playing as Aerith." },
+      { id:"p-ch13-gilgamesh",  name:"Gilgamesh", meta:"Summon", note:"Gilgamesh Island in the Meridian Ocean — resolve every protorelic first." }
+    ],
+    14: []
+  };
+
+  /* Chapter bosses, in story order. weak/res are elemental and resistance tags. */
+  var BOSSES = [
+    { chapter:1,  name:"Materia Guardian", weak:["Fire"], tip:"Sephiroth outclasses this fight. Dodge the grab or free a captured ally to pressure it, and destroy its legs once it climbs the ceiling." },
+    { chapter:2,  name:"Midgardsormr", weak:["Ice"], res:["resists Fire"], tip:"Blizzara plus Elemental-Ice on your weapons. Never cast Fire, and use synergy abilities if the stagger stalls — they pressure it instantly." },
+    { chapter:3,  name:"Rude & Elena", weak:["Wind","Lightning"], tip:"Wind on Rude, Lightning on Elena. It is the last fight with Cloud, Tifa and Aerith this chapter, so spend their MP freely." },
+    { chapter:3,  name:"Mythril Golem", weak:["Lightning"], res:["resists physical"], tip:"You only have Barret and Red XIII here and both are physical attackers. Destroy the head to make physical damage land, or lean on Lightning materia." },
+    { chapter:4,  name:"Terror of the Deep", weak:["Lightning"], res:["resists Ice"], tip:"Hit the head while it is in the water to pressure it and force it into the air. Hold Cloud's MP back — Roche comes straight after." },
+    { chapter:4,  name:"Roche", weak:["Fire"], tip:"Counterstance his charges and hit Fire while he rides the walls. On Hard he reflects spells briefly, so time your casts." },
+    { chapter:5,  name:"Jenova Emergent", weak:[], tip:"No elemental weakness at all, so leave Elemental materia behind. Break the body parts to feed the stagger bar; it can be poisoned." },
+    { chapter:6,  name:"Grasptropod", weak:["Lightning"], res:["resists Ice"], tip:"Lightning pressures it almost instantly. Clear out of its poison mist, then punish it while it overheats after Breakneck Spin." },
+    { chapter:7,  name:"Custom Valkyrie", weak:["Lightning","Wind"], tip:"Two weaknesses make pressure easy. Its cooling cycle after an attack is the window for your biggest abilities." },
+    { chapter:7,  name:"Gigatrice", weak:["Fire"], res:["immune Wind"], tip:"It flies, so give Tifa Fire or Poison materia or she cannot reach it. Hit it in the air to force it down." },
+    { chapter:8,  name:"Dyne", weak:["Fire"], tip:"Barret fights this one alone. Dodge the Paralysing Shot instead of guarding it, and poison him twice for steady chip damage." },
+    { chapter:8,  name:"Anuran Suppressor", weak:["Lightning"], tip:"Synergy abilities and limit attacks flip it onto its back — that is when Lightning does its worst." },
+    { chapter:9,  name:"Specimen H1024", weak:["Ice"], res:["immune Fire","immune Lightning"], tip:"Ice is your only usable element here. Spend ATB on Ice during Mako Ingestion to cut off the follow-up, and Breach the Barrier it gains." },
+    { chapter:9,  name:"Crimson Mare Mk. II", weak:["Lightning"], tip:"Destroy the weapons on both arms to expose Scarlet, then unload on the cockpit." },
+    { chapter:10, name:"Gi Nattak", weak:[], tip:"No weaknesses. Kill every Soul Flame immediately — each one left alive instantly kills a character — and poison him early." },
+    { chapter:11, name:"Diabolic Variant", weak:["Ice"], tip:"Break the tentacles on its right arm to pressure it. It summons a clone once it has taken enough damage, so finish the arm first." },
+    { chapter:11, name:"Yin & Yang", weak:["Fire"], tip:"Incapacitating one head pressures it but enrages the survivor — line up a Limit Break before you commit." },
+    { chapter:11, name:"Forgotten Specimen", weak:[], tip:"No element, and it punishes whatever you lean on: physical damage makes it resist physical, magic makes it resist magic. Break each shield with the other type." },
+    { chapter:11, name:"Galian Beast", weak:["Fire"], res:["weak to all four debuffs"], tip:"Fire does the work, but it is also weak to Deprotect, Deshell, Debrave and Defaith — Enervation and Disempowerment trivialise it." },
+    { chapter:11, name:"Roche (rematch)", weak:[], tip:"No weakness and no elemental attacks, so trade Elemental materia for raw stats. Damage him after his special attacks to pressure him." },
+    { chapter:12, name:"Abzu", weak:["Fire"], res:["resists Ice"], tip:"Fire lights it up and pressures it. Below half HP it starts dodging Fire spells, so switch to physical damage for the finish." },
+    { chapter:12, name:"Rude & Elena", weak:["Wind","Lightning"], tip:"Same weaknesses as the Chapter 3 fight: Wind on Rude, Lightning on Elena. Two quick abilities break Elena's Rogue Stance." },
+    { chapter:12, name:"Rufus & Darkstar", weak:[], tip:"Neither has an elemental weakness. Darkstar can be poisoned and put to sleep, Rufus cannot — keep the pressure on him instead." },
+    { chapter:13, name:"Red Dragon", weak:["Ice"], res:["immune Fire"], tip:"Ice only. Bring the scorched pillars down on it to pressure it, and destroy the Chest part before Crimson Breath lands." },
+    { chapter:13, name:"Rude & Reno", weak:["Wind","Fire"], res:["Reno resists Lightning"], tip:"Reno is weak to Fire but resists Lightning, so leave Thunder at home. Rude takes Wind as always." },
+    { chapter:13, name:"Tseng & Elena", weak:["Ice","Lightning"], tip:"Ice on Tseng, Lightning on Elena. Block or evade Tseng's combo finishers to pressure him." },
+    { chapter:13, name:"Demon Gate", weak:[], tip:"No standing weakness, but it imbues its own attacks with an element — answer with the opposite one and keep two Elements in your armour." },
+    { chapter:14, name:"Jenova Lifeclinger", weak:[], res:["resists Ice","resists Wind"], tip:"No weakness, and Ice and Wind are resisted — bring Fire and Lightning, and keep the party healed through its phase changes." },
+    { chapter:14, name:"Sephiroth Reborn", weak:[], tip:"The core is invulnerable until the wings fall. Wings alternate Fire (weak to Ice), Ice (weak to Fire), Lightning (weak to Wind) and Wind (weak to Lightning) — hit the opposite element." }
+  ];
+
+  /* Optional summon / VR / superboss fights: no chapter of their own, so they
+     render as a separate group under the 14 chapter blocks. */
+  var SUMMON_BOSSES = [
+    { name:"Titan", where:"Grasslands shrine · 3 Divine Intel", weak:["Wind"],
+      tip:"Dodge or block its arc swings to pressure it, and fight at range so the falling rocks miss. After the first stagger it raises a barrier — break it and it stays pressured far longer than usual, which sets up the second stagger. Folio Wind skills (Wind Current, Gale Impulse) work if you have no Aerora." },
+    { name:"Phoenix", where:"Junon shrine · 3 Divine Intel", weak:["Ice"], res:["absorbs Fire"],
+      tip:"It takes no damage while its tethered creations live, so clear the flans and ogres first. Keep one ATB bar per character to interrupt Empowering Flame — cast twice uninterrupted and it follows with Rebirth Flame, which revives the tether. Never bring Fire." },
+    { name:"Alexander", where:"Corel shrine · 3 Divine Intel", weak:["Lightning"], res:["body immune until both arms are crippled"],
+      tip:"Both arms have to come off before the body takes real damage, so open on the arms with Thunder and Lightning abilities, then unload during the stagger. It banks karma levels from certain attacks and Divine Judgement hits harder the more you carry — cast Esuna to strip a level." },
+    { name:"Kujata", where:"Gongaga shrine · 3 Divine Intel", weak:["varies"], res:["absorbs its own element"],
+      tip:"It rotates through three forms: Fire form is weak to Ice, Ice form to Fire, Lightning form to Wind, and each form absorbs its own element — check before you cast. Enough damage of the right element pressures it and strips the form. Let it attune to all three and it answers with Tri-Disaster, which will wipe the party." },
+    { name:"Bahamut Arisen", where:"Cosmo Canyon shrine · 3 Divine Intel", weak:[],
+      tip:"No elemental weakness, so bring raw damage and a healer. Particles stick to whoever touches them and detonate on Gather Particles — fire a Synergy Skill or Ability to clear them and pressure him at the same time. Destroy both wings during Particle Charge for a stagger, though the window is short; letting him reach Gigaflare usually ends the run." },
+    { name:"Odin", where:"Nibel shrine · 3 Divine Intel", weak:[], res:["immune Sleep", "Deprotect / Deshell / Debrave / Defaith land"],
+      tip:"The hardest summon, because Zantetsuken is an unblockable 9999. A hidden gauge swings toward him when his hits land and toward you when you land ATB commands, spells or debuffs — evade everything and keep hitting. Revival Earrings plus Reraise on each character buy you the mistake; Reprieve on Cloud's Umbral Blade helps too." },
+    { name:"Gilgamesh", where:"Gilgamesh Island · all protorelics + 3 shrine pairs", weak:["Fire"], res:["Genji Shield absorbs all damage"],
+      tip:"Unlocked by clearing every protorelic, then the three double-summon shrines on the island. Fire and Poison both stick — Red's Poison, Yuffie's Fire Ninjutsu — but Genji Shield wipes the poison and buffs him, so keep Subversion on Cloud for Dispel. Perfect-block the blockable attacks to pressure him, dodge the red-marked unblockables, and when his countdown reaches one he casts Ultimate Illusion: Barrier everyone, since it is pure physical." }
+  ];
+
+  var EXTRAS = [
+    { group: "Quests & regions" },
+    { id: "x-allquests", name: "All 36 side quests complete",  desc: "Unlocks the 'My Job Here Is Done' trophy." },
+    { id: "x-intel",     name: "Every region's World Intel at 100%", desc: "Activation towers, lifesprings, excavation sites, chocobo stops and fiend intel in all six regions." },
+    { id: "x-protorelic",name: "All protorelic phenomena resolved", desc: "The red phenomenon intel in each region — it chains into the Gilgamesh superboss." },
+    { id: "x-caches",    name: "All treasure caches opened",    desc: "Purple cache markers scattered across every region." },
+    { id: "x-chocobo",   name: "All chocobo stops registered",  desc: "Fast-travel points at every ranch and stable." },
+
+    { group: "Combat & systems" },
+    { id: "x-summons",   name: "All summons obtained",          desc: "Every summon materia, plus their Divine Intel shrines." },
+    { id: "x-gilgamesh", name: "Gilgamesh defeated",            desc: "Secret superboss at the end of the protorelic chain." },
+    { id: "x-vr",        name: "All Brutal & Legendary VR missions", desc: "Chadley's hardest combat challenges." },
+    { id: "x-weapons",   name: "All weapons & weapon abilities", desc: "Each character's full kit unlocked via weapon leveling." },
+    { id: "x-materia",   name: "Materia loadout maxed",         desc: "All magic, support and command materia at full level." },
+
+    { group: "Minigames" },
+    { id: "x-queensblood", name: "Queen's Blood — beat every opponent", desc: "All cards collected and every player in the world defeated." },
+    { id: "x-minigames",   name: "Top rank in every minigame",  desc: "Fort Condor, Run Wild, 3D Brawler, Glide de Chocobo, Galactic Saviors, Desert Rush, Cactuar Crush, Gears and Gambits, Card Carnival, Cactuar Caper, Wheelie Rendezvous, Leapfrog, Junon Parade." },
+
+    { group: "Endgame" },
+    { id: "x-bonds",     name: "All party bond events seen",    desc: "Max affinity with every party member for their optional scenes." },
+    { id: "x-hard",      name: "Hard Mode playthrough complete",desc: "Chapter Select on Hard — no items, tougher bosses." },
+    { id: "x-platinum",  name: "Platinum trophy",               desc: "The last thing standing between you and the credits rolling twice." }
+  ];
+
+  var STORAGE_KEY = "ff7r-walkthrough-checklist-v1";
+
+  /* ------------------------------------------------------------------ */
+  /* STATE                                                              */
+  /* ------------------------------------------------------------------ */
+
+  var state = { done: {} };
+  var filter = "all";
+  var query = "";
+  var activePanel = "story";
+  var openChapters = {};
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && parsed.done && typeof parsed.done === "object") {
+          state.done = parsed.done;
+        }
+      }
+    } catch (e) { /* corrupt or unavailable storage: start fresh */ }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ done: state.done, savedAt: Date.now() }));
+    } catch (e) { /* private mode / quota: checklist still works in-memory */ }
+  }
+
+  function isDone(id) { return state.done[id] === true; }
+
+  function toggle(id) {
+    if (isDone(id)) { delete state.done[id]; } else { state.done[id] = true; }
+    save();
+    renderAll();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* HELPERS                                                            */
+  /* ------------------------------------------------------------------ */
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function pct(done, total) { return total === 0 ? 0 : Math.round((done / total) * 100); }
+
+  function matches(text) {
+    if (!query) return true;
+    return text.toLowerCase().indexOf(query) !== -1;
+  }
+
+  function visibleByState(done) {
+    if (filter === "todo") return !done;
+    if (filter === "done") return done;
+    return true;
+  }
+
+  var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg>';
+
+  function makeCheck(id, label) {
+    var b = document.createElement("button");
+    b.className = "check";
+    b.type = "button";
+    b.setAttribute("role", "checkbox");
+    b.setAttribute("aria-checked", isDone(id) ? "true" : "false");
+    b.setAttribute("aria-label", label);
+    b.innerHTML = CHECK_SVG;
+    b.addEventListener("click", function () { toggle(id); });
+    return b;
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1900);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* RENDER: STORY                                                      */
+  /* ------------------------------------------------------------------ */
+
+  function questsForChapter(n) {
+    return QUESTS.filter(function (q) { return q.chapter === n; });
+  }
+
+  function renderChapters() {
+    var host = document.getElementById("chapters");
+    host.innerHTML = "";
+
+    var shown = 0;
+    var doneCount = 0;
+
+    CHAPTERS.forEach(function (c) {
+      var id = "ch-" + c.n;
+      var done = isDone(id);
+      if (done) doneCount++;
+
+      var inChapter = questsForChapter(c.n);
+      var items = CHAPTER_ITEMS[c.n] || [];
+      var found = 0;
+      items.forEach(function (it) { if (isDone(it.id)) found++; });
+
+      var chapterText = "Chapter " + c.n + " " + c.title + " " + c.region + " " + c.summary;
+      var chapterHit = matches(chapterText);
+      var itemHit = items.some(function (it) {
+        return matches(it.name + " " + it.meta + " " + it.note + " chapter " + c.n);
+      });
+
+      if (!visibleByState(done) || !(chapterHit || itemHit)) return;
+      shown++;
+
+      var open = !!openChapters[c.n] || (query !== "" && itemHit);
+
+      var card = el("div", "ch" + (done ? " done" : ""));
+      var top = el("div", "ch-top");
+
+      var num = el("div", "chnum", String(c.n));
+      top.appendChild(num);
+
+      var mid = el("div", "ch-mid");
+      mid.appendChild(el("h3", null, c.title));
+
+      var meta = el("div", "meta");
+      meta.appendChild(el("span", "tag", c.region));
+      if (inChapter.length) {
+        meta.appendChild(el("span", "tag quest",
+          inChapter.length + (inChapter.length === 1 ? " quest" : " quests") + " unlock here"));
+      }
+      if (items.length) {
+        meta.appendChild(el("span", "tag picktag", found + "/" + items.length + " pickups"));
+      }
+      mid.appendChild(meta);
+      mid.appendChild(el("p", null, c.summary));
+
+      if (IGN[c.n]) {
+        var ignLink = document.createElement("a");
+        ignLink.className = "ignlink";
+        ignLink.href = IGN[c.n];
+        ignLink.target = "_blank";
+        ignLink.rel = "noopener noreferrer";
+        ignLink.textContent = "IGN walkthrough ↗";
+        mid.appendChild(ignLink);
+      }
+
+      top.appendChild(mid);
+
+      top.appendChild(makeCheck(id, "Mark chapter " + c.n + " complete"));
+      card.appendChild(top);
+
+      if (items.length) {
+        var pick = el("div", "pick" + (open ? " open" : ""));
+
+        var tog = document.createElement("button");
+        tog.type = "button";
+        tog.className = "picktoggle";
+        tog.setAttribute("aria-expanded", open ? "true" : "false");
+        tog.innerHTML = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+        tog.appendChild(el("span", "ptitle", "Notable pickups"));
+        tog.appendChild(el("span", "pcount", found + "/" + items.length));
+        tog.addEventListener("click", function () {
+          openChapters[c.n] = !openChapters[c.n];
+          renderChapters();
+        });
+        pick.appendChild(tog);
+
+        var list = el("div", "picklist");
+        items.forEach(function (it) {
+          var d = isDone(it.id);
+          var row = el("div", "pitem" + (d ? " done" : ""));
+          row.appendChild(makeCheck(it.id, "Mark " + it.name + " obtained"));
+
+          var body = el("div", "pname");
+          body.appendChild(document.createTextNode(it.name));
+          if (it.note) body.appendChild(el("span", "pnote", it.note));
+          row.appendChild(body);
+
+          row.appendChild(el("span", "pbadge", it.meta));
+          list.appendChild(row);
+        });
+        pick.appendChild(list);
+        card.appendChild(pick);
+      }
+
+      host.appendChild(card);
+    });
+
+    document.getElementById("storyDone").textContent = String(doneCount);
+    document.getElementById("navStory").textContent = doneCount + "/14";
+
+    if (shown === 0) host.appendChild(emptyState());
+  }
+
+  function emptyState() {
+    return el("div", "empty", "Nothing matches this filter. Clear the search or switch back to All.");
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* RENDER: QUESTS                                                     */
+  /* ------------------------------------------------------------------ */
+
+  function renderQuests() {
+    var host = document.getElementById("quests");
+    host.innerHTML = "";
+
+    var totalDone = 0;
+    QUESTS.forEach(function (q) { if (isDone(q.id)) totalDone++; });
+
+    var anyShown = false;
+
+    REGIONS.forEach(function (region) {
+      var inRegion = QUESTS.filter(function (q) { return q.region === region.id; });
+      var doneInRegion = inRegion.filter(function (q) { return isDone(q.id); }).length;
+
+      var visible = inRegion.filter(function (q) {
+        return visibleByState(isDone(q.id)) &&
+          matches(q.name + " " + region.name + " chapter " + q.chapter);
+      });
+
+      if (!visible.length) return;
+      anyShown = true;
+
+      var blk = el("div", "regionblk");
+
+      var head = el("div", "regionhead");
+      head.appendChild(el("h3", null, region.name));
+      head.appendChild(el("span", "tag", "Ch. " + region.unlock + "+"));
+
+      var barWrap = el("div", "bar");
+      var barFill = el("i");
+      barFill.style.width = pct(doneInRegion, inRegion.length) + "%";
+      barWrap.appendChild(barFill);
+      head.appendChild(barWrap);
+
+      head.appendChild(el("div", "qcount", doneInRegion + "/" + inRegion.length));
+      blk.appendChild(head);
+
+      var list = el("div", "quest");
+      visible.forEach(function (q) {
+        var done = isDone(q.id);
+        var item = el("div", "qitem" + (done ? " done" : ""));
+        item.appendChild(makeCheck(q.id, "Mark " + q.name + " complete"));
+
+        var nameWrap = el("div", "qname");
+        nameWrap.appendChild(document.createTextNode(q.name));
+        if (q.note) nameWrap.appendChild(el("span", "qnote", q.note));
+        item.appendChild(nameWrap);
+
+        item.appendChild(el("div", "qch", "Ch. " + q.chapter));
+        list.appendChild(item);
+      });
+
+      blk.appendChild(list);
+      host.appendChild(blk);
+    });
+
+    document.getElementById("questDone").textContent = String(totalDone);
+    document.getElementById("navQuests").textContent = totalDone + "/36";
+
+    if (!anyShown) host.appendChild(emptyState());
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* RENDER: BOSSES                                                     */
+  /* ------------------------------------------------------------------ */
+
+  function bossRow(b) {
+    var row = el("div", "boss");
+    var main = el("div", "bmain");
+    main.appendChild(el("h4", null, b.name));
+    if (b.where) main.appendChild(el("div", "bwhere", b.where));
+    main.appendChild(el("p", null, b.tip));
+    row.appendChild(main);
+
+    var badges = el("div", "wbadge");
+    if (b.weak && b.weak.length) {
+      b.weak.forEach(function (w) {
+        var cls = /^(fire|ice|lightning|wind)$/i.test(w) ? " " + w.toLowerCase() : "";
+        badges.appendChild(el("span", "w" + cls, "weak: " + w));
+      });
+    } else {
+      badges.appendChild(el("span", "w none", "no weakness"));
+    }
+    (b.res || []).forEach(function (r) {
+      badges.appendChild(el("span", "w res", r));
+    });
+    row.appendChild(badges);
+    return row;
+  }
+
+  function renderBosses() {
+    var host = document.getElementById("bosses");
+    host.innerHTML = "";
+
+    var shown = 0;
+
+    CHAPTERS.forEach(function (c) {
+      var inChapter = BOSSES.filter(function (b) { return b.chapter === c.n; });
+      if (!inChapter.length) return;
+
+      var visible = inChapter.filter(function (b) {
+        return matches(b.name + " " + (b.weak || []).join(" ") + " " + (b.res || []).join(" ") +
+          " " + b.tip + " chapter " + c.n + " " + c.title);
+      });
+      if (!visible.length) return;
+      shown += visible.length;
+
+      var blk = el("div", "bossch");
+      var head = el("div", "bosschhead");
+      head.appendChild(el("h3", null, "Chapter " + c.n + " — " + c.title));
+      head.appendChild(el("span", "chn",
+        visible.length + (visible.length === 1 ? " boss" : " bosses")));
+      blk.appendChild(head);
+
+      visible.forEach(function (b) { blk.appendChild(bossRow(b)); });
+
+      host.appendChild(blk);
+    });
+
+    /* optional summons / VR fights, kept out of the chapter list on purpose */
+    var summons = SUMMON_BOSSES.filter(function (b) {
+      return matches(b.name + " " + (b.weak || []).join(" ") + " " + (b.res || []).join(" ") +
+        " " + b.tip + " " + b.where + " summon vr optional");
+    });
+    if (summons.length) {
+      shown += summons.length;
+      host.appendChild(el("div", "bossgroup", "Optional — summons, VR & superbosses"));
+
+      var sblk = el("div", "bossch");
+      var shead = el("div", "bosschhead");
+      shead.appendChild(el("h3", null, "Summon & VR fights"));
+      shead.appendChild(el("span", "chn",
+        summons.length + (summons.length === 1 ? " fight" : " fights")));
+      sblk.appendChild(shead);
+      summons.forEach(function (b) { sblk.appendChild(bossRow(b)); });
+      host.appendChild(sblk);
+    }
+
+    document.getElementById("bossTotal").textContent = String(BOSSES.length);
+    document.getElementById("summonTotal").textContent = String(SUMMON_BOSSES.length);
+    document.getElementById("navBosses").textContent = BOSSES.length + "+" + SUMMON_BOSSES.length;
+    if (shown === 0) host.appendChild(emptyState());
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* RENDER: EXTRAS                                                     */
+  /* ------------------------------------------------------------------ */
+
+  function renderExtras() {
+    var host = document.getElementById("extras");
+    host.innerHTML = "";
+
+    var countable = EXTRAS.filter(function (x) { return x.id; });
+    var done = 0;
+    countable.forEach(function (x) { if (isDone(x.id)) done++; });
+
+    var currentGroup = null;
+    EXTRAS.forEach(function (x) {
+      if (x.group) {
+        if (x.group !== currentGroup) {
+          currentGroup = x.group;
+          host.appendChild(el("div", "xgroup", x.group));
+        }
+        return;
+      }
+      var d = isDone(x.id);
+      if (!visibleByState(d) || !matches(x.name + " " + x.desc + " " + currentGroup)) return;
+
+      var item = el("div", "xitem" + (d ? " done" : ""));
+      item.appendChild(makeCheck(x.id, "Mark " + x.name + " complete"));
+      var body = el("div");
+      body.appendChild(el("h4", null, x.name));
+      body.appendChild(el("p", null, x.desc));
+      item.appendChild(body);
+      host.appendChild(item);
+    });
+
+    document.getElementById("extraDone").textContent = String(done);
+    document.getElementById("extraTotal").textContent = String(countable.length);
+    document.getElementById("navExtra").textContent = done + "/" + countable.length;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* RENDER: OVERALL                                                    */
+  /* ------------------------------------------------------------------ */
+
+  function renderOverall() {
+    var total = CHAPTERS.length + QUESTS.length;
+    var done = 0;
+    CHAPTERS.forEach(function (c) { if (isDone("ch-" + c.n)) done++; });
+    QUESTS.forEach(function (q) { if (isDone(q.id)) done++; });
+    Object.keys(CHAPTER_ITEMS).forEach(function (k) {
+      CHAPTER_ITEMS[k].forEach(function (it) {
+        total++;
+        if (isDone(it.id)) done++;
+      });
+    });
+    EXTRAS.forEach(function (x) {
+      if (!x.id) return; /* group headings aren't checkable items */
+      total++;
+      if (isDone(x.id)) done++;
+    });
+
+    var p = pct(done, total);
+    document.getElementById("overallPct").textContent = p + "%";
+    document.getElementById("overallBar").style.width = p + "%";
+    document.getElementById("overallSub").textContent = done + " / " + total + " items complete";
+  }
+
+  function renderAll() {
+    renderChapters();
+    renderBosses();
+    renderQuests();
+    renderExtras();
+    renderOverall();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* EVENTS                                                             */
+  /* ------------------------------------------------------------------ */
+
+  function showPanel(name) {
+    activePanel = name;
+    Array.prototype.forEach.call(document.querySelectorAll(".panel"), function (p) {
+      p.classList.toggle("on", p.id === "panel-" + name);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#nav button"), function (b) {
+      b.classList.toggle("on", b.getAttribute("data-panel") === name);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.getElementById("nav").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-panel]");
+    if (btn) showPanel(btn.getAttribute("data-panel"));
+  });
+
+  document.getElementById("filters").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-filter]");
+    if (!btn) return;
+    filter = btn.getAttribute("data-filter");
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (b) {
+      b.classList.toggle("on", b === btn);
+    });
+    renderAll();
+  });
+
+  var searchInput = document.getElementById("search");
+  searchInput.addEventListener("input", function () {
+    query = this.value.trim().toLowerCase();
+    renderAll();
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    if (!Object.keys(state.done).length) { toast("Nothing to reset yet"); return; }
+    if (!window.confirm("Clear every tick on this checklist? This can't be undone.")) return;
+    state.done = {};
+    save();
+    renderAll();
+    toast("Checklist cleared");
+  });
+
+  /* init */
+  load();
+  renderAll();
+})();
+</script>
+</body>
+</html>
