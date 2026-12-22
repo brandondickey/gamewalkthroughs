@@ -13,6 +13,15 @@ window.FFR_CHAPTERS = (window.FFR_CHAPTERS || []).concat([{
     "Return to the hideout for the Lasswell scene. Re-enter the Underground Tunnel to reach the castle Dungeon.",
     "Dungeon: defeat the guard with the Dungeon Key, rescue prisoners, then enter Zoldaad Castle. Beat the Emperor, then Lazarov aboard the Enterprise."
   ],
+  steps: [
+    { title: "Road to the capital", route: [0, 1], pickups: [0] },
+    { title: "Zoldaad, the Imperial Capital", route: [2], pickups: [1] },
+    { title: "Underground Tunnel & Rebel Hideout", route: [3, 4], pickups: [2] },
+    { title: "Capital Station & optional caves", route: [5], pickups: [3] },
+    { title: "Weapons Factory & Ignis", route: [6], pickups: [4], bosses: ["ignis-ch4"] },
+    { title: "Rebel Hideout: Lasswell's choice", route: [7], choices: ["lasswell"] },
+    { title: "Castle Dungeon, Zoldaad Castle & the Enterprise", route: [8], pickups: [5], bosses: ["emperor-zoldaad", "lazarov"] }
+  ],
   callout: { title: "Weapons Factory crystal answers", text: "Tablet Shard: left crystal ×3. Left chest (Magicite): left ×3, middle ×3. Right chest (Hoodwink Garb): middle ×3, right ×2. Bridge: middle ×3, right ×3, then use the large crystal. Each path changes with the small crystals, so reset by stepping on the lift and coming back if needed." },
   pickups: [
     { group: "Road to the capital", items: [

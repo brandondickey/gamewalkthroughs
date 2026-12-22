@@ -14,6 +14,14 @@ window.FFR_CHAPTERS = (window.FFR_CHAPTERS || []).concat([{
     "Take the chests and tablet, then duel Lasswell with Rain twice, then beat Gelidus with Fire. Afterward, start Iron Splitter at Bladerain Stele.",
     "Optional: beat Odin's Shadow in western Gronoa for Odin. Fly into the tornado at Pharm and beat Aether with Ice to end the chapter."
   ],
+  steps: [
+    { title: "Side quests before Gronoa", route: [0, 1], pickups: [0] },
+    { title: "Gaberada & Research Center Ruins", route: [2, 3, 4], pickups: [1], choices: ["afina"] },
+    { title: "Rugged Mountain Path, Duggle & Lux", route: [5], pickups: [2], bosses: ["lux"] },
+    { title: "Gronoa wilds, shrine & Elfdrit", route: [6], pickups: [3], bosses: ["elfdrit"] },
+    { title: "Sanctissimus Shrine trials & Gelidus", route: [7, 8], pickups: [4], bosses: ["archaeoaevis", "dad-bomb", "test-rider", "yakhanati", "arch-gargoyles", "dragon", "lasswell", "gelidus"] },
+    { title: "Pharm, inside the tornado & Aether", route: [9], bosses: ["aether-ch6"] }
+  ],
   callout: { title: "Sanctissimus Shrine checklist", text: "Carry both physical and magical attacks for Yakhanati and Tellus-style mechanics, Fire for Dad Bomb, Lightning for the Dragon, Wind for Archaeoaevis and the Gargoyles, and Earth/Light for Test Rider. Equip Headband against Sleep, Jeweled Ring against Paralysis, and keep Rain healthy for the solo Lasswell bouts. Most trials have no nearby save point." },
   pickups: [
     { group: "Side quests before Gronoa", items: [

@@ -14,6 +14,15 @@ window.FFR_CHAPTERS = (window.FFR_CHAPTERS || []).concat([{
     "Return to the Tower for the Tellus rematch. Answer his calls for magic or martial skill with the matching attack type.",
     "Collect optional Visions (Vaan, Bartz, Lightning), finish Nichol's Duty and Beyond the Blue, then fly to Gronoa."
   ],
+  steps: [
+    { title: "Airship & start of the chapter", route: [0], pickups: [0], choices: ["jake"] },
+    { title: "Zoldaad, old regions & Espers", route: [1, 2], pickups: [1] },
+    { title: "Sunioo & Slagworm", route: [3], pickups: [2], bosses: ["slagworm"], choices: ["sakura"], choicePos: "end" },
+    { title: "Mysidia, the Magiapolis", route: [4], pickups: [3] },
+    { title: "Nameless Ruins", route: [5], pickups: [4], bosses: ["iron-giant", "liquid-flame", "tellus-ch5"] },
+    { title: "Arcane Library & Fina's Psyche", route: [6, 7], pickups: [5], bosses: ["byblos", "malboro", "archwitch-fina"] },
+    { title: "Tower of Mysidia & side quests", route: [8, 9], pickups: [6], bosses: ["tellus-rematch"] }
+  ],
   callout: { title: "Nameless Ruins statue order", text: "Examine the locked chest beside the entrance statue before starting the dungeon. After clearing it, return and touch the Statue of a Broken Sword, then the Statue of a Withered Horse, then the Statue of Darkness Sealed. The chest opens with Tyr's Armor; a Tablet Shard sits by the broken pillar beside it." },
   pickups: [
     { group: "Airship shop", items: [

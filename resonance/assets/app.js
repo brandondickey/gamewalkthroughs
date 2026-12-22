@@ -66,7 +66,7 @@
         '<article class="intro-card">' +
           '<p class="eyebrow">Start here</p>' +
           '<h2>A field guide for the whole journey</h2>' +
-          '<p>Final Fantasy Resonance tells its story in <strong>eight chapters</strong> plus a post-game. This guide follows that same shape: each chapter has a short route, a checklist of the pickups worth your time, and every boss with its weakness and a plan.</p>' +
+          '<p>Final Fantasy Resonance tells its story in <strong>eight chapters</strong> plus a post-game. This guide follows that same shape. Each chapter walks the route in order, so the pickups, bosses and stat choices for an area sit together on one step.</p>' +
           '<p>Tick items as you play. Your progress is saved in this browser only, so you can close the page and pick it back up later. Nothing here needs an account.</p>' +
           '<div class="intro-actions"><button type="button" class="btn primary" data-go-chapter="1">Start Chapter 1</button><button type="button" class="btn ghost" data-goto-tab="bosses">Boss quick reference</button></div>' +
         "</article>" +
@@ -124,6 +124,24 @@
       "</tbody></table></div>";
   }
 
+  function stepCard(s, i, c) {
+    const notes = (s.route || []).map((idx) => c.route[idx]).filter(Boolean);
+    if (s.note) notes.push(s.note);
+    const groups = (s.pickups || []).map((idx) => c.pickups[idx]).filter(Boolean);
+    const bosses = (s.bosses || []).map((id) => c.bosses.find((b) => b.id === id)).filter(Boolean);
+    const choices = (s.choices || []).map((id) => EX.choices.find((x) => x.id === id)).filter(Boolean);
+    const choiceBlock = choices.length ? '<div class="step-choice"><p class="eyebrow">Dialogue choice · permanent stat boost</p><div class="choice-grid">' + choices.map(choiceCard).join("") + '</div></div>' : "";
+    const afterChoice = s.choicePos === "end";
+    let body = afterChoice ? "" : choiceBlock;
+    if (groups.length) body += '<p class="step-sub">Pickups in this area</p><div class="pick-grid">' + groups.map(pickupGroup).join("") + '</div>';
+    if (bosses.length) body += '<p class="step-sub">Bosses in this area</p><div class="boss-grid">' + bosses.map((b) => bossCard(b, c)).join("") + '</div>';
+    if (afterChoice) body += choiceBlock;
+    return '<section class="step-card" id="step-' + c.n + '-' + (i + 1) + '">' +
+      '<header class="step-head"><span class="step-num">' + String(i + 1).padStart(2, "0") + '</span><div><h3>' + esc(s.title) + '</h3>' +
+      (notes.length ? '<ul class="step-notes">' + notes.map((n) => "<li>" + esc(n) + "</li>").join("") + '</ul>' : "") +
+      '</div></header>' + body + '</section>';
+  }
+
   function renderChapter() {
     const c = chapterByNum(state.chapter) || CH[0];
     const nav = $("#chapterNav"), host = $("#chapterContent");
@@ -131,33 +149,34 @@
     state.chapter = c.n;
     nav.innerHTML = chapterNav();
     const k = chapterCounts(c);
-    const groups = c.pickups.map(pickupGroup).join("");
-    const bosses = c.bosses.map((b) => bossCard(b, c)).join("");
-    const optional = c.optional && c.optional.length ? '<div class="sub-head"><h3>Optional & side encounters</h3><p>Worth doing, but not required for the story.</p></div>' + optionalTable(c.optional) : "";
+    const chChoices = EX.choices.filter((x) => Number(x.chapter) === Number(c.n));
+    const steps = (c.steps || []).map((s, i) => stepCard(s, i, c)).join("");
+    const optional = c.optional && c.optional.length ? '<section class="chapter-section"><div class="sub-head"><h3>Optional &amp; side encounters</h3><p>Worth doing, but not required for the story.</p></div>' + optionalTable(c.optional) + '</section>' : "";
     host.innerHTML =
       '<header class="chapter-head">' +
         '<div class="chapter-kicker"><span class="chapter-roman">' + c.roman + '</span><span class="eyebrow">' + chLabel(c.n) + '</span></div>' +
         '<h2>' + esc(c.title) + '</h2>' +
         '<p class="chapter-region">' + esc(c.region) + '</p>' +
         '<p class="chapter-intro">' + esc(c.intro) + '</p>' +
-        '<div class="chapter-meta"><span><b>Levels</b> ' + esc(c.levels) + '</span><span><b>Tablet Shards</b> ' + c.shards + '</span><span><b>Party</b> ' + esc(c.party) + '</span></div>' +
+        '<div class="chapter-meta"><span><b>Levels</b> ' + esc(c.levels) + '</span><span><b>Tablet Shards</b> ' + c.shards + '</span><span><b>Party</b> ' + esc(c.party) + '</span>' +
+          (chChoices.length ? '<span><b>Stat choices</b> ' + chChoices.length + ' this chapter</span>' : '') + '</div>' +
       '</header>' +
-      '<div class="chapter-overview">' +
-        '<section class="route-card"><p class="eyebrow">Route at a glance</p><ol class="route-list">' + c.route.map((r) => "<li>" + esc(r) + "</li>").join("") + '</ol></section>' +
-        '<aside class="chapter-side">' +
-          '<div class="callout"><p class="eyebrow">' + esc(c.callout.title) + '</p><p>' + esc(c.callout.text) + '</p></div>' +
-          '<div class="progress-card"><p class="eyebrow">Chapter progress</p>' +
-            '<div class="pc-row"><span>Pickups</span><b id="chPickCount">' + k.picked + '/' + k.pickTotal + '</b></div><div class="mini-bar big"><i id="chPickBar" style="width:' + Math.round((k.picked / k.pickTotal) * 100) + '%"></i></div>' +
-            '<div class="pc-row"><span>Bosses checked</span><b id="chBossCount">' + k.bosses + '/' + k.bossTotal + '</b></div><div class="mini-bar big gold"><i id="chBossBar" style="width:' + Math.round((k.bosses / k.bossTotal) * 100) + '%"></i></div>' +
-          '</div>' +
-          '<div class="chapter-jump"><button type="button" class="btn ghost small-btn" data-jump="#pickups-' + c.n + '">Jump to pickups</button><button type="button" class="btn ghost small-btn" data-jump="#bosses-' + c.n + '">Jump to bosses</button></div>' +
-        '</aside>' +
+      '<div class="chapter-overview single">' +
+        '<div class="callout"><p class="eyebrow">' + esc(c.callout.title) + '</p><p>' + esc(c.callout.text) + '</p></div>' +
+        '<div class="progress-card"><p class="eyebrow">Chapter progress</p>' +
+          '<div class="pc-row"><span>Pickups</span><b id="chPickCount">' + k.picked + '/' + k.pickTotal + '</b></div><div class="mini-bar big"><i id="chPickBar" style="width:' + Math.round((k.picked / k.pickTotal) * 100) + '%"></i></div>' +
+          '<div class="pc-row"><span>Bosses checked</span><b id="chBossCount">' + k.bosses + '/' + k.bossTotal + '</b></div><div class="mini-bar big gold"><i id="chBossBar" style="width:' + Math.round((k.bosses / k.bossTotal) * 100) + '%"></i></div>' +
+          (chChoices.length ? '<div class="pc-row"><span>Permanent stat choices</span><b>' + chChoices.length + '</b></div>' : '') +
+          '<p class="small">Steps below follow the route in order. Pickups, bosses and dialogue choices for each area sit in the same step. Dialogue choices that give permanent stat boosts are marked in green.</p>' +
+        '</div>' +
       '</div>' +
-      '<section class="chapter-section" id="pickups-' + c.n + '"><div class="sub-head"><h3>Valuable pickups</h3><p>' + k.pickTotal + ' checks across ' + c.pickups.length + ' areas. Tick items as you collect them.</p></div><div class="pick-grid">' + groups + '</div></section>' +
-      '<section class="chapter-section" id="bosses-' + c.n + '"><div class="sub-head"><h3>Boss fights</h3><p>Weaknesses, preparation and the one mechanic that decides each fight.</p></div><div class="boss-grid">' + bosses + '</div>' + optional + '</section>' +
+      '<div class="section-head"><div><p class="eyebrow">Step by step</p><h2>Chapter route in order</h2></div><p class="section-note">' + k.pickTotal + ' pickups and ' + k.bossTotal + ' story bosses, in the order you meet them.</p></div>' +
+      '<div class="step-list">' + steps + '</div>' +
+      optional +
       '<div class="chapter-foot"><button type="button" class="btn ghost" data-step-chapter="-1"' + (c.n === 1 ? " disabled" : "") + '>← Previous chapter</button><button type="button" class="btn primary" data-step-chapter="1"' + (c.n === CH.length ? " disabled" : "") + '>Next chapter →</button></div>';
     syncTouch();
     updateProgress();
+    syncChoices();
   }
 
   /* ---------- Boss codex ---------- */
@@ -270,11 +289,11 @@
   function syncChoices() {
     EX.choices.forEach((c) => {
       const selected = state.choices[c.id];
-      const card = $('[data-choice-card="' + c.id + '"]');
-      if (!card) return;
-      $$(".choice-opt", card).forEach((btn, i) => { const on = selected === i; btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on ? "true" : "false"); });
-      const pick = $('[data-choice-pick="' + c.id + '"]', card);
-      if (pick) pick.innerHTML = selected === undefined ? "No pick saved yet." : "Your pick: <strong>" + esc(c.options[selected].reward) + "</strong> — " + esc(c.options[selected].label);
+      $$('[data-choice-card="' + c.id + '"]').forEach((card) => {
+        $$(".choice-opt", card).forEach((btn, i) => { const on = selected === i; btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on ? "true" : "false"); });
+        const pick = $('[data-choice-pick="' + c.id + '"]', card);
+        if (pick) pick.innerHTML = selected === undefined ? "No pick saved yet." : "Your pick: <strong>" + esc(c.options[selected].reward) + "</strong> — " + esc(c.options[selected].label);
+      });
     });
   }
 
@@ -375,7 +394,7 @@
     const bucket = kind === "p" ? state.picked : kind === "b" ? state.bosses : state.postgame;
     if (bucket[id]) delete bucket[id]; else bucket[id] = true;
     save(); syncTouch(); updateProgress();
-    if (kind === "b") { renderBossTable(); const c = chapterByNum(state.chapter); if (c) { const grid = $(".boss-grid"); if (grid) grid.innerHTML = c.bosses.map((b) => bossCard(b, c)).join(""); syncTouch(); } }
+    if (kind === "b") renderBossTable();
   }
 
   function init() {

@@ -13,6 +13,14 @@ window.FFR_CHAPTERS = (window.FFR_CHAPTERS || []).concat([{
     "Wind Shrine: solve the elevator routes, take Tsukiyo no Tachi and Armor of Gales, then beat Aether with Ice. Equip the Wind-resistant katana on Lasswell.",
     "Optional before the airship: beat Shoggoth for a Magicite Shard and visit the Onion Knight's sanctum. Speak to Lid when you are ready to leave."
   ],
+  steps: [
+    { title: "Dilmagia", route: [0], pickups: [0] },
+    { title: "Mt. Thunderclap, Liquid Thunder & Ramuh", route: [1, 2, 3], pickups: [1], bosses: ["liquid-thunder", "ramuh"] },
+    { title: "Dwarven Forge & Mom Bomb", route: [4], pickups: [2], bosses: ["mom-bomb"] },
+    { title: "Mobliz Shipyard escape", route: [5], pickups: [3], bosses: ["epimetheus", "adrastea"] },
+    { title: "Back at the Forge & Wind Shrine", route: [6, 7], pickups: [4], bosses: ["aether"] },
+    { title: "Optional after Aether", route: [8], pickups: [5] }
+  ],
   callout: { title: "The two Lightning-resistance items", text: "Insulated Gloves (Dilmagia, behind the buildings east of the old man) and Cape of the Raiju (Mt. Thunderclap shortcut chest) each halve Lightning damage. Keep them equipped for Liquid Thunder and Ramuh. They still help against Shoggoth later." },
   pickups: [
     { group: "Dilmagia", items: [

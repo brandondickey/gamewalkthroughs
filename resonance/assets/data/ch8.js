@@ -11,6 +11,12 @@ window.FFR_CHAPTERS = (window.FFR_CHAPTERS || []).concat([{
     "Beat Sol without buffing your party. Use the shop and rest stop halfway around the circle after him, then beat Chaotic Darkness's first form and second form.",
     "Finish the final scripted Sol fight with Rain's Limit Burst. Save clear data for the post-game."
   ],
+  steps: [
+    { title: "Crystal Tower, floor 1", route: [0], pickups: [0] },
+    { title: "Floor 2 & Behemoth", route: [1, 2], pickups: [1], bosses: ["behemoth"] },
+    { title: "Floor 3", route: [3, 4], pickups: [2] },
+    { title: "Sol & Chaotic Darkness", route: [5, 6], bosses: ["sol", "chaotic-darkness-1", "chaotic-darkness-2", "sol-final"] }
+  ],
   callout: { title: "Before the point of no return", text: "You cannot change equipment between the two Chaotic Darkness forms, and its second form brings reserves in through Last Resonance. Equip all eight characters, fill recovery items, and put your best Light Visions on everyone. Before Chaotic Darkness, target Left Hand first: it can revive Right Hand, and both hands together unlock a stronger body skill." },
   pickups: [
     { group: "Crystal Tower, floor 1", items: [

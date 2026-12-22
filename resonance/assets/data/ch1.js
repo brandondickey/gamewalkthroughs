@@ -13,6 +13,16 @@ window.FFR_CHAPTERS = (window.FFR_CHAPTERS || []).concat([{
     "Grandport: do The Weight of Mercy for Iwakirimaru. Buy a second Monk's Prayer Beads and Spirit Veil.",
     "Siren's Tower: take Sakura-Fubuki for Lasswell, save at the summit, then beat Siren. Bring Lightning and Charm protection."
   ],
+  steps: [
+    { title: "Earth Shrine", route: [0], pickups: [0], bosses: ["belmodar"], choices: ["rain"] },
+    { title: "Mitra", route: [1], pickups: [1] },
+    { title: "Grandshelt Castle", route: [2], pickups: [2], bosses: ["hells-rider"] },
+    { title: "Royal Capital & Kol", route: [3, 4], pickups: [3] },
+    { title: "Felicitas & Kolobos Ruins", route: [5, 6], pickups: [4], bosses: ["the-hunger"] },
+    { title: "Grandport Harbor", route: [7], pickups: [5] },
+    { title: "Siren's Tower", route: [8], pickups: [6], bosses: ["siren"], choices: ["fina"], choicePos: "end" },
+    { title: "Optional clean-up after Siren", note: "These are still open after the chapter.", pickups: [7] }
+  ],
   callout: { title: "Before Siren", text: "Equip Monk's Prayer Beads or use Leah's Nullify Charm. Siren starts using Allure and Slap for Charm below 60% HP. Bring Thunder or Thunder Blade and leave Water attacks at home. Give Lasswell Sakura-Fubuki before the fight." },
   pickups: [
     { group: "Earth Shrine", items: [

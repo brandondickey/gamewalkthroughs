@@ -11,6 +11,11 @@ window.FFR_CHAPTERS = (window.FFR_CHAPTERS || []).concat([{
     "Unlock Titan with the Gaia Hammer, then Bahamut after collecting the other eight Espers. Finish Aileen's weapons and the Chamber of Arms.",
     "Defeat Ultima Weapon at Ardra Crater for the Ultima Reactor. Fight Omega only when your main party is level 99 with maxed Visions."
   ],
+  steps: [
+    { title: "Before Dragon's Maw", route: [0, 1] },
+    { title: "Dragon's Maw", route: [2, 3], pickups: [0], bosses: ["intangir", "rogue-magitek"] },
+    { title: "Collection checklist & endgame", route: [4, 5, 6], pickups: [1] }
+  ],
   callout: { title: "Best farming spot", text: "The small island outside Dragon's Maw has three enemies: Metal Gigantuar (150,000 EXP, 14 HP, use multi-hit attacks), Gigantuar (600 MRP, weak to Ice and Water) and King Gil Snapper (28,000 gil, weak to Ice, absorbs most other elements). On Expert, each win gives 1.5× MRP. Equip Adept's Armlets for EXP and use Victoria's MRP Gain +50%." },
   pickups: [
     { group: "Dragon's Maw", items: [

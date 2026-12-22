@@ -12,6 +12,13 @@ window.FFR_CHAPTERS = (window.FFR_CHAPTERS || []).concat([{
     "Forest Path: collect the Megalixir and first shard, then beat Tellus. Re-enter afterward for Chef's Knife ×2 and the second shard.",
     "Wandering Lands: take the Silver Key accessory, Elixir, and two shards, then beat Umbra with Light. Fly to Crystal Tower."
   ],
+  steps: [
+    { title: "Pre-Sian side quests", route: [0, 1], pickups: [0] },
+    { title: "Sian & Abandoned Cabin", route: [2, 3], pickups: [1] },
+    { title: "Mt. Reizan, Lake Ryusei & Forest Path", route: [4, 5, 6], pickups: [2], bosses: ["ignis-ch7", "alluvion-ch7", "tellus-ch7"] },
+    { title: "Wandering Lands & Umbra", route: [7], pickups: [3], bosses: ["umbra-ch7"] },
+    { title: "Optional Pharm pickup sweep", note: "Optional. Collect these with the airship any time.", pickups: [4] }
+  ],
   callout: { title: "Umbra's dark energy", text: "Every hit that is not Light fills Umbra's dark energy. When it overflows he uses Seal of Conviction. Light hits do not build energy, and neither do hits while he is staggered. They do trigger a Dark Edge counter, so keep healing ready. Equip Silver Keys to halve his Dark damage." },
   pickups: [
     { group: "Pre-Sian side quests", items: [

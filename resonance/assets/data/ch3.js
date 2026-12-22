@@ -14,6 +14,16 @@ window.FFR_CHAPTERS = (window.FFR_CHAPTERS || []).concat([{
     "Amore: buy the Leather Whip for Archwitch Fina, a Knight Armor and a second Jeweled Ring. Take the optional Mindflayer Cave for your first full Magicite.",
     "Water Shrine: solve the crate puzzle, collect Scale Mail and all three Tablet Shards, then beat Alluvion. Board the ship to Zoldaad."
   ],
+  steps: [
+    { title: "Olderion, the Aquapolis", route: [0, 1], pickups: [0] },
+    { title: "Olderion wilds & Sanctums", route: [2, 3], pickups: [1] },
+    { title: "Cave of Waters & Wave Lopros", route: [4], pickups: [2], bosses: ["wave-lopros"] },
+    { title: "Old Town & Water Dragon", route: [5], bosses: ["water-dragon"] },
+    { title: "Lake Dorr & Leviathan", route: [6], bosses: ["leviathan"] },
+    { title: "Waterfall Way & Amore", route: [7, 8], pickups: [3, 4] },
+    { title: "Water Shrine & Alluvion", route: [9], pickups: [5], bosses: ["alluvion"] },
+    { title: "Airship: two stat choices", note: "Talk with Lid and Nichol on the airship. Both give a permanent stat increase.", choices: ["lid", "nichol"] }
+  ],
   callout: { title: "Water Shrine crate puzzle", text: "Lower the water with the glowing crystal. Push the movable crate south into line with the others, then go back and raise the water. Cross the crate bridge only after the water is high again. In the second puzzle area, lower the water, push the crate north from the boat, then raise the water to finish the crossing." },
   pickups: [
     { group: "Olderion, the Aquapolis", items: [
